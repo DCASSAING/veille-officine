@@ -74,15 +74,8 @@ def collecter():
 
     os.makedirs("archives", exist_ok=True)
 
-    donnees = {
-        "date_collecte": datetime.now(timezone.utc).isoformat(),
-        "nombre_publications": len(resultat),
-        "erreurs": erreurs,
-        "publications": resultat
-    }
-
     with open("archives/publications.json", "w", encoding="utf-8") as fichier:
-        json.dump(donnees, fichier, ensure_ascii=False, indent=2)
+        json.dump(resultat, fichier, ensure_ascii=False, indent=2)
 
     print(f"Collecte terminée : {len(resultat)} publication(s).")
     print("Fichier créé : archives/publications.json")
