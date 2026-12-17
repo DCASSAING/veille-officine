@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veille Officine</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f6f8;
+      color: #263445;
+      margin: 0;
+      padding: 24px;
+    }
+    header {
+      background: #145b50;
+      color: white;
+      padding: 25px;
+      border-radius: 12px;
+    }
+    h1 { margin: 0 0 8px; }
+    main {
+      max-width: 900px;
+      margin: 25px auto;
+    }
+    input, select {
+      padding: 12px;
+      margin: 5px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+    }
+    article {
+      background: white;
+      padding: 18px;
+      margin: 12px 0;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px #0001;
+    }
+    a { color: #12675b; }
+    .date { color: #687786; font-size: 13px; }
+    .vide { padding: 25px; background: white; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Veille Officine</h1>
+    <p>Votre veille réglementaire et sanitaire quotidienne</p>
+  </header>
+
+  <main>
+    <h2>Publications récentes</h2>
+
+    <input id="recherche" placeholder="Rechercher un sujet...">
+    <select id="theme">
+      <option value="">Tous les thèmes</option>
+      <option value="vaccin">Vaccination</option>
+      <option value="médicament">Médicaments</option>
+      <option value="santé">Santé publique</option>
+      <option value="réglementation">Réglementation</option>
+    </select>
+
+    <section id="publications">
+      <p class="vide">Chargement des publications...</p>
+    </section>
+  </main>
+
+  <script>
+    async function charger() {
+      const zone = document.getElementById("publications");
+      try {
+        const reponse = await fetch("archives/publications.json");
+        if (!reponse.ok) throw new Error("Archives indisponibles");
+        const donnees = await reponse.json();
+
+        function afficher() {
+          const recherche = document.getElementById("recherche").value.toLowerCase();
+          const theme = document.getElementById("theme").value;
+          const resultats = donnees.filter(p => {
+            const texte = (p.title || "") + " " + (p.summary || "");
+            return texte.toLowerCase().includes(recherche) &&
+              (!theme || texte.toLowerCase().includes(theme));
+          });
+
+          zone.innerHTML = "";
+          if (!resultats.length) {
+            zone.innerHTML = '<p class="vide">Aucune publication trouvée.</p>';
+            return;
+          }
+
+          resultats.forEach(p => {
+            const article = document.createElement("article");
+            const titre = document.createElement("h3");
+            titre.textContent = p.title || "Publication sans titre";
+            const date = document.createElement("p");
+            date.className = "date";
+            date.textContent = p.date || "";
+            const resume = document.createElement("p");
+            resume.textContent = p.summary || "";
+            article.append(titre, date, resume);
+
+            if (p.link) {
+              const lien = document.createElement("a");
+              lien.href = p.link;
+              lien.textContent = "Consulter la publication officielle";
+              lien.target = "_blank";
+              lien.rel = "noopener noreferrer";
+              article.append(lien);
+            }
+            zone.append(article);
+          });
+        }
+
+        document.getElementById("recherche").addEventListener("input", afficher);
+        document.getElementById("theme").addEventListener("change", afficher);
+        afficher();
+      } catch (e) {
+        zone.innerHTML = '<p class="vide">Les archives ne sont pas encore disponibles. La collecte doit être vérifiée.</p>';
+      }
+    }
+    charger();
+  </script>
+</body>
+</html>
