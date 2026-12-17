@@ -1,0 +1,45 @@
+name: Veille Officine quotidienne
+
+on:
+  schedule:
+    - cron: '0 6,7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le projet
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Installer les dependances
+        run: pip install -r requirements.txt
+
+      - name: Verifier l'heure francaise
+        id: heure
+        run: |
+          python -c "from datetime import datetime; from zoneinfo import ZoneInfo; print('run=' + str(datetime.now(ZoneInfo('Europe/Paris')).hour == 8).lower())" >> "$GITHUB_OUTPUT"
+
+      - name: Lancer la veille
+        if: steps.heure.outputs.run == 'true'
+        run: python veille.py
+
+      - name: Sauvegarder les archives
+        if: steps.heure.outputs.run == 'true'
+        run: |
+          git config user.name "Veille Officine Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add archives/
+          if ! git diff --cached --quiet; then
+            git commit -m "Mise a jour de la veille quotidienne"
+            git push
+          fi
