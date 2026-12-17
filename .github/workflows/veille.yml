@@ -1,4 +1,3 @@
-
 name: Veille Officine quotidienne
 
 on:
@@ -26,6 +25,9 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Lancer la veille
+        env:
+          PISTE_CLIENT_ID: ${{ secrets.PISTE_CLIENT_ID }}
+          PISTE_CLIENT_SECRET: ${{ secrets.PISTE_CLIENT_SECRET }}
         run: python veille.py
 
       - name: Sauvegarder les archives
