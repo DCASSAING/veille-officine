@@ -1,168 +1,163 @@
-{
-  "date_collecte": "2026-12-17T12:46:09.243774+00:00",
-  "nombre_publications": 23,
-  "erreurs": [],
-  "publications": [
-    {
-      "title": "Mesure de l’expérience rapportée par les patients sur l'hygiène des mains",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p>L’expérimentation s'est déroulée du 22 mai 2023 au 31 janvier 2024. En mars 2026 le questionnaire validé a été déployé au niveau national auprès de l’ensemble des établissements de santé concernés pour une durée de trois mois. En novembre 2026 un<span style=\"font-size: 1rem;\"> <a class=\"ctxTooltipCard\" href=\"https://www.has-sante.fr/jcms/p_4621200/fr/mesure-de-l-experience-rapportee-par-les-patients-sur-l-hygiene-des-mains-en-mco-rapport-de-developpement-novembre-2026\" title=\"Mesure de l’expérience rapportée par les patients sur l’hygiène des mains en MCO » - Rapport de développement - novembre 2026\"> rapport de développement </a> de l’indicateur est publié et les établissements de santé qui ont participé à l’expérimentation ont reçu des résultats détaillés individuels par mail.</span></p>\n   <p>&#xa0;</p>\n  </div>",
-      "date": "Wed, 5 Apr 2023 18:18:26 +0200",
-      "link": "https://www.has-sante.fr/jcms/p_3425934/fr/mesure-de-l-experience-rapportee-par-les-patients-sur-l-hygiene-des-mains",
-      "source": "HAS - Recommandations et guides"
-    },
-    {
-      "title": "Grippe saisonnière : Évaluation de la pertinence d'une obligation vaccinale",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p>Dans le cadre d’une saisine ministérielle, la HAS a évalué la pertinence d’une obligation vaccinale annuelle contre la grippe saisonnière. Elle recommande le maintien de la recommandation vaccinale antigrippale en vigueur pour les personnes âgées en collectivité, sans obligation vaccinale. Pour les professionnels des secteurs sanitaire et médico-social, la HAS recommande d’instaurer progressivement une obligation vaccinale en priorisant les EHPAD et USLD.</p>\n  </div>",
-      "date": "Wed, 22 Oct 2025 15:30:39 +0200",
-      "link": "https://www.has-sante.fr/jcms/p_3701698/fr/grippe-saisonniere-evaluation-de-la-pertinence-d-une-obligation-vaccinale",
-      "source": "HAS - Recommandations et guides"
-    },
-    {
-      "title": "Analyse des déclarations d'EIGS en lien avec les établissements d'hébergement pour personnes âgées dépendantes (Ehpad)",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p>Les Ehpad accueillent plus de 573 000 personnes âgées dépendantes en France, mais les évaluations de la HAS montrent que leur démarche qualité et leur gestion des risques restent perfectibles. Si l’organisation des procédures de signalement des événements indésirables est globalement en place, leur mise en œuvre effective demeure insuffisante. Afin d’identifier les principales causes de ces événements et d’aider les établissements à améliorer la qualité et la sécurité des soins, la HAS a analysé les déclarations les concernant.</p>\n  </div>",
-      "date": "Wed, 1 Jul 2026 12:49:42 +0200",
-      "link": "https://www.has-sante.fr/jcms/p_4126767/fr/analyse-des-declarations-d-eigs-en-lien-avec-les-etablissements-d-hebergement-pour-personnes-agees-dependantes-ehpad",
-      "source": "HAS - Recommandations et guides"
-    },
-    {
-      "title": "Accréditation des médecins et des équipes médicales : la HAS vient à votre rencontre",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p><span>La Haute Autorité de santé (HAS) se mobilise dans le cadre de la </span><a href=\"https://www.has-sante.fr/jcms/p_3516983/fr/ameliorer-la-securite-des-patients-et-des-residents-feuille-de-route-2023-2025\"><span>feuille de route nationale 2023-2025 du Ministère de la Santé et de la Prévention « Améliorer la sécurité des patients et des résidents »</span></a><span>.</span><span>&#xa0;</span></p>\n   <p><span>Une des actions menées a pour but de renforcer la communication sur le programme d’accréditation des médecins et des équipes médicales, notamment auprès des professionnels concernés. Ainsi, la HAS propose de venir à leur rencontre, dans leur établissement, pour échanger sur la démarche, partager des expériences d’équipes accréditées et répondre à leurs questions (dont l’articulation avec d’autres dispositifs tels que la certification des ES ou la certification périodique des professionnels de santé).  </span><span>&#xa0;</span></p>\n  </div>",
-      "date": "Tue, 9 Jul 2024 15:09:21 +0200",
-      "link": "https://www.has-sante.fr/jcms/p_3529688/fr/accreditation-des-medecins-et-des-equipes-medicales-la-has-vient-a-votre-rencontre",
-      "source": "HAS - Actualités"
-    },
-    {
-      "title": "Santé sexuelle et reproductive : fertilité et santé globale, exploration d’une infertilité, consultation préconceptionnelle",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p>La Haute Autorité de santé (HAS) publie une recommandation de bonne pratique visant à favoriser le dialogue sur la fertilité, à améliorer la santé reproductive et à accompagner les personnes en âge de procréer dans leurs choix, grâce à une approche personnalisée et adaptée à leurs besoins.</p>\n  </div>",
-      "date": "Tue, 24 Jun 2025 10:07:27 +0200",
-      "link": "https://www.has-sante.fr/jcms/p_3632767/fr/sante-sexuelle-et-reproductive-fertilite-et-sante-globale-exploration-d-une-infertilite-consultation-preconceptionnelle",
-      "source": "HAS - Recommandations et guides"
-    },
-    {
-      "title": "Analyse des déclarations d’EIGS liés aux gaz à usage médical",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p>Les gaz à usage médical (notamment, oxygène, MEOPA et monoxyde d’azote) sont utilisés dans des contextes de soins de plus en plus diversifiés, au sein des établissements sanitaires mais aussi des établissements médico-sociaux ou du domicile des patients. La diversification des usages s'accompagne donc d'une multiplication des lieux d'utilisation, des équipements, des modalités de stockage, de maintenance et de distribution et des acteurs impliqués dans leur mise en œuvre. En outre, la coexistence de gaz à usage médical relevant de statuts réglementaires différents – médicaments ou dispositifs médicaux – implique des responsabilités, des exigences de sécurité, de traçabilité et de gestion distinctes, ajoutant ainsi un niveau supplémentaire de complexité organisationnelle.</p>\n  </div>",
-      "date": "Tue, 13 Oct 2026 13:54:20 +0200",
-      "link": "https://www.has-sante.fr/jcms/p_4584132/fr/analyse-des-declarations-d-eigs-lies-aux-gaz-a-usage-medical",
-      "source": "HAS - Recommandations et guides"
-    },
-    {
-      "title": "Parcours d’accompagnement préventif (PAP) et dispositif affections de longues durées (ALD) : critères médicaux d’admission - Note de cadrage",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p>L<strong>a prévention en santé</strong> est l’ensemble des actions menées dans le but d’améliorer la santé publique. L’objectif est d’éviter l’apparition de troubles ou maladies qui pourraient affecter la population et de faire progresser son état de santé général.</p>\n   <p>L’article 54 de la LFSS pour 2026 prévoit la création d’un « parcours d’accompagnement préventif sur prescription médicale » pour les « assurés sociaux souffrant d’une pathologie à risque d’évolution vers une affection » de longue durée (ALD).</p>\n   <p>Dans ce contexte, la Haute&#xa0;Autorité de santé&#xa0;(HAS)&#xa0;a été saisie par le ministère des Solidarités et de la Santé afin d’identifier «&#xa0;des critères médicaux ouvrant droit à une prise en charge au titre du statut créé par l’article 54 de la LFSS pour 2026 » dans le cadre d’un parcours d’accompagnement préventif (PAP).</p>\n  </div>",
-      "date": "Thu, 30 Jul 2026 10:44:56 +0200",
-      "link": "https://www.has-sante.fr/jcms/p_4259839/fr/parcours-d-accompagnement-preventif-pap-et-dispositif-affections-de-longues-durees-ald-criteres-medicaux-d-admission-note-de-cadrage",
-      "source": "HAS - Recommandations et guides"
-    },
-    {
-      "title": "Stratégies de vaccination contre la COVID-19 et la grippe saisonnière",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p>La COVID-19 et la grippe saisonnière peuvent être graves chez les personnes âgées. mCOMBRIAX est un vaccin combiné indiqué pour l’immunisation active contre la grippe saisonnière et la COVID-19 chez les personnes âgées de 50 ans et plus.&#xa0; Le laboratoire Moderna revendique l’utilisation préférentielle pour la vaccination contre la grippe saisonnière chez les personnes âgées de 65 ans et plus, au même titre qu’EFLUELDA et FLUAD. La HAS ne recommande pas à ce stade son intégration à la stratégie antigrippale, en l’absence notamment de données d’efficacité clinique propres à ce vaccin et une réactogénicité plus fréquente.</p>\n  </div>",
-      "date": "Thu, 3 Dec 2026 16:20:42 +0100",
-      "link": "https://www.has-sante.fr/jcms/p_4627140/fr/strategies-de-vaccination-contre-la-covid-19-et-la-grippe-saisonniere",
-      "source": "HAS - Recommandations et guides"
-    },
-    {
-      "title": "Stratégie de vaccination contre la COVID-19",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p>La Haute Autorité de santé (HAS) intègre le vaccin à ARN messager mNEXSPIKE dans la stratégie vaccinale contre la COVID-19 en France, chez les personnes âgées de 30 ans et plus pour lesquelles la vaccination est recommandée. En raison des données très limitées disponibles pendant la grossesse, son utilisation n’est pas recommandée chez les femmes enceintes. Ce nouveau vaccin contribue à diversifier l’offre vaccinale contre la COVID-19.</p>\n  </div>",
-      "date": "Thu, 3 Dec 2026 16:14:13 +0100",
-      "link": "https://www.has-sante.fr/jcms/p_4627136/fr/strategie-de-vaccination-contre-la-covid-19",
-      "source": "HAS - Recommandations et guides"
-    },
-    {
-      "title": "IA en contexte de soins : accompagner le bon usage avec le guide CNIL et HAS",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p>Avec la publication du guide « IA en contexte de soins : accompagner le bon usage » qu’elles ont conjointement élaboré, la Haute Autorité de santé (HAS) et la Commission nationale de l'informatique et des libertés (CNIL) se mobilisent pour accompagner les acteurs de la santé en clarifiant les règles et les bonnes pratiques.</p>\n  </div>",
-      "date": "Thu, 26 Nov 2026 11:32:44 +0100",
-      "link": "https://www.has-sante.fr/jcms/p_4619832/fr/ia-en-contexte-de-soins-accompagner-le-bon-usage-avec-le-guide-cnil-et-has",
-      "source": "HAS - Recommandations et guides"
-    },
-    {
-      "title": "Renforcer l'acceptabilité et l'utilisation du calcul économique dans la décision publique en santé – Note de cadrage",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p>Ce projet vise à clarifier et renforcer la place du calcul économique dans la décision publique en santé, en particulier pour la tarification des produits de santé et l’adoption des interventions de prévention et de promotion de la santé. Il est attendu que cette réflexion et les préconisations qui en découleront participent à une meilleure compréhension de ce qu’est le calcul économique en santé, afin de renforcer son utilisation dans la décision publique.</p>\n   <p>En particulier, ce travail apportera un éclairage sur trois problématiques.</p>\n   <ul>\n    <li>Faciliter l’appropriation des avis économiques relatifs aux produits de santé et du raisonnement économique pour l’adoption des interventions de PPS.</li>\n    <li>Identifier les caractéristiques des produits de santé et des interventions de santé publique pour lesquels le calcul économique est le plus pertinent.</li>\n    <li>Donner des clés d’interprétation des résultats du calcul économique en santé.</li>\n   </ul>\n   <p>Ce travail conjoint de la Commission d’évaluation économique et de santé publique (CEESP) et du Service évaluation économique (SEE) de la HAS mobilise plusieurs méthodes en fonction des questions traitées&#xa0;: recherche documentaire, focus groupe, consultation d’experts, appel à contributions des acteurs du système de santé ou de l’évaluation économique en santé.</p>\n   <p>Le projet donnera lieu à deux rapports de synthèse et de préconisations, respectivement consacrés à la tarification des produits de santé et à la décision en santé publique.</p>\n  </div>",
-      "date": "Thu, 23 Jul 2026 16:36:23 +0200",
-      "link": "https://www.has-sante.fr/jcms/p_4231835/fr/renforcer-l-acceptabilite-et-l-utilisation-du-calcul-economique-dans-la-decision-publique-en-sante-note-de-cadrage",
-      "source": "HAS - Recommandations et guides"
-    },
-    {
-      "title": "Stratégie de vaccination contre la Covid-19. Place du vaccin ARNm COMIRNATY 10 µg chez les enfants âgés de 6 mois à 4 ans dans la stratégie vaccinale en remplacement de la formulation 3 µg",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p>La HAS évalue la place du vaccin à ARNm COMIRNATY 10 µg (Pfizer) contre la COVID-19 chez les nourrissons et enfants âgés de 6 mois à 4 ans. Elle considère que ce vaccin peut être utilisé dans le cadre de son AMM en remplacement de la formulation pédiatrique 3 µg chez les enfants à risque de forme grave ou vivant dans l'entourage de personnes immunodéprimées</p>\n   <p>&#xa0;</p>\n  </div>",
-      "date": "Thu, 23 Jul 2026 11:50:19 +0200",
-      "link": "https://www.has-sante.fr/jcms/p_4231706/fr/strategie-de-vaccination-contre-la-covid-19-place-du-vaccin-arnm-comirnaty-10-g-chez-les-enfants-ages-de-6-mois-a-4-ans-dans-la-strategie-vaccinale-en-remplacement-de-la-formulation-3-g",
-      "source": "HAS - Recommandations et guides"
-    },
-    {
-      "title": "Dépistage néonatal de cinq maladies lysosomales et peroxysomales : Évaluation a priori de l’opportunité d’un dépistage à la naissance en population générale en France - Note de cadrage",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p>La présente note de cadrage décrit la méthodologie qui sera utilisée pour évaluer la pertinence d'inclure l’adrénoleucodystrophie liée à l’X, la leucodystrophie métachromatique (LDM), la maladie de Pompe (MP), la mucopolysaccharidose de type I (MPSI) et le déficit en lipase acide lysosomale (DLAL) dans le programme de DNN. La recommandation de santé publique suivra le processus décrit dans le guide méthodologique HAS sur le DNN.</p>\n  </div>",
-      "date": "Thu, 20 Nov 2025 14:05:15 +0100",
-      "link": "https://www.has-sante.fr/jcms/p_3742023/fr/depistage-neonatal-de-cinq-maladies-lysosomales-et-peroxysomales-evaluation-a-priori-de-l-opportunite-d-un-depistage-a-la-naissance-en-population-generale-en-france-note-de-cadrage",
-      "source": "HAS - Recommandations et guides"
-    },
-    {
-      "title": "Élaboration d’une stratégie vaccinale contre l’encéphalite à tiques (TBE) chez les sujets à risque d’exposition au virus de l’encéphalite à tiques (TBEV)",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p>Face à l’augmentation du nombre de cas autochtones d’encéphalite à tiques et à l’extension des zones de circulation du virus en France, la Haute Autorité de santé définit une stratégie vaccinale ciblée qui distingue les expositions professionnelles et non professionnelles. La vaccination est recommandée aux professionnels exposés à un risque élevé de piqûres de tiques dans les régions de circulation active du virus et peut être proposée, dès l’âge de 3 ans, après évaluation individuelle du risque, aux personnes exposées dans leur lieu de résidence, lors de séjours ou d’activités de loisirs. Elle complète les mesures de protection contre les piqûres de tiques et de prévention de l’exposition alimentaire.<sup> </sup></p>\n  </div>",
-      "date": "Thu, 2 Oct 2025 14:14:03 +0200",
-      "link": "https://www.has-sante.fr/jcms/p_3689262/fr/elaboration-d-une-strategie-vaccinale-contre-l-encephalite-a-tiques-tbe-chez-les-sujets-a-risque-d-exposition-au-virus-de-l-encephalite-a-tiques-tbev",
-      "source": "HAS - Recommandations et guides"
-    },
-    {
-      "title": "Évaluation des stratégies de prévention de la carie dentaire",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p>À la demande de la Caisse nationale de l’Assurance Maladie (Cnam), la Haute Autorité de santé (HAS) actualise les stratégies nationales de prévention des caries dentaires. Elle définit un parcours de prévention précoce et gradué selon le risque carieux, précisant les publics prioritaires, l’âge du premier contact préventif, la fréquence des examens et les interventions recommandées. L’objectif est d’améliorer le suivi bucco-dentaire et de réduire les inégalités d’accès à la prévention et aux soins.</p>\n  </div>",
-      "date": "Thu, 13 Nov 2025 11:01:36 +0100",
-      "link": "https://www.has-sante.fr/jcms/p_3737852/fr/evaluation-des-strategies-de-prevention-de-la-carie-dentaire",
-      "source": "HAS - Recommandations et guides"
-    },
-    {
-      "title": "Vaccination contre les infections invasives à pneumocoques : place du vaccin CAPVAXIVE - Recommandation",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p>La HAS a évalué la place du vaccin CAPVAXIVE (VPC21) dans la stratégie de vaccination contre les infections invasives à pneumocoques chez les enfants et adolescents à risque âgés de 2 à moins de 18 ans. Elle définit les populations susceptibles d’en bénéficier ainsi que ses modalités d’utilisation après la réalisation d’un schéma vaccinal pneumococcique complet.</p>\n  </div>",
-      "date": "Thu, 12 Nov 2026 15:12:25 +0100",
-      "link": "https://www.has-sante.fr/jcms/p_4606429/fr/vaccination-contre-les-infections-invasives-a-pneumocoques-place-du-vaccin-capvaxive-recommandation",
-      "source": "HAS - Recommandations et guides"
-    },
-    {
-      "title": "Dépistage du cytomégalovirus au 1er trimestre de la grossesse : prise en charge et suivi",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p><span>La HAS précise le parcours de prise en charge face au risque d'infection à cytomégalovirus (CMV) pendant la grossesse: les mesures d’hygiène à adopter dès le projet de grossesse pour toutes les femmes, l’interprétation des sérologies et la conduite à tenir en cas de primo-infection maternelle. Cette fiche détaille également les modalités de traitement, d’amniocentèse et de suivi obstétrical afin de réduire le risque de transmission au fœtus et de séquelles.</span></p>\n  </div>",
-      "date": "Mon, 24 Nov 2025 13:28:39 +0100",
-      "link": "https://www.has-sante.fr/jcms/p_3748990/fr/depistage-du-cytomegalovirus-au-1er-trimestre-de-la-grossesse-prise-en-charge-et-suivi",
-      "source": "HAS - Recommandations et guides"
-    },
-    {
-      "title": "Révision de la  stratégie de  vaccination contre  les infections  invasives à  pneumocoques - Place des vaccins à haute valence PREVENAR 20 chez les  nourrissons, les enfants et les  adultes, et CAPVAXIVE chez les  adultes",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p>La HAS définit la place des nouveaux vaccins disponibles dans un contexte d’évolution des infections et des sérotypes en circulation. Elle recommande désormais l’utilisation du vaccin PREVENAR 20 (VPC20) chez les nourrissons et les enfants à risque, et le recours préférentiel au CAPVAXIVE (VPC21) chez les adultes à risque et les personnes âgées de 65 ans et plus.</p>\n  </div>",
-      "date": "Mon, 14 Apr 2025 15:15:03 +0200",
-      "link": "https://www.has-sante.fr/jcms/p_3601959/fr/revision-de-la-strategie-de-vaccination-contre-les-infections-invasives-a-pneumocoques-place-des-vaccins-a-haute-valence-prevenar-20-chez-les-nourrissons-les-enfants-et-les-adultes-et-capvaxive-chez-les-adultes",
-      "source": "HAS - Recommandations et guides"
-    },
-    {
-      "title": "Risque cardiovasculaire global : évaluation et prise en charge en médecine de premier recours - Prévention primaire et prévention secondaire",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p>Les objectifs de ces recommandations sont, dans le cadre de la médecine de premier recours :</p>\n   <ul>\n    <li>d’évaluer la pertinence de l’utilisation d’un outil d’évaluation du risque cardiovasculaire en prévention primaire et, le cas échéant, adopter un outil suffisamment compatible avec la population française pour détecter le risque cardiovasculaire ;</li>\n    <li>de définir une stratégie de prise en soins non médicamenteuse associée ou non à un traitement médicamenteux, en prévention primaire et secondaire d’un patient à risque cardiovasculaire ;</li>\n    <li>de proposer une stratégie de prévention basée sur une approche centrée patient et une démarche EBM (Evidence-Based Medicine) qui intègre la perspective et les préférences du patient dans le cadre d’un processus de prise de décision partagée.</li>\n   </ul>\n  </div>",
-      "date": "Mon, 12 Apr 2021 15:02:43 +0200",
-      "link": "https://www.has-sante.fr/jcms/p_3260825/fr/risque-cardiovasculaire-global-evaluation-et-prise-en-charge-en-medecine-de-premier-recours-prevention-primaire-et-prevention-secondaire",
-      "source": "HAS - Recommandations et guides"
-    },
-    {
-      "title": "Recommandation vaccinale contre la varicelle chez les nourrissons de 12 mois et plus – Note de cadrage",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p><span>La note de cadrage a été actualisée en octobre 2026. La publication de la recommandation est prévue pour le second semestre 2027.</span></p>\n  </div>",
-      "date": "Fri, 5 Dec 2025 12:21:04 +0100",
-      "link": "https://www.has-sante.fr/jcms/p_3777770/fr/recommandation-vaccinale-contre-la-varicelle-chez-les-nourrissons-de-12-mois-et-plus-note-de-cadrage",
-      "source": "HAS - Recommandations et guides"
-    },
-    {
-      "title": "Mesure de la satisfaction et de l’expérience rapportée par les patients hospitalisés en médecine, chirurgie ou obstétrique : bilan de 10 années d’enquête nationale",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p>Le <a class=\"ctxTooltipCard\" href=\"https://www.has-sante.fr/jcms/p_4359213/fr/iqss-2026-e-satis-48h-mco-rapport-mesure-de-la-satisfaction-et-de-l-experience-rapportee-par-les-patients-hospitalises-en-medecine-chirurgie-ou-obstetrique-bilan-de-10-annees-d-enquete-nationale-2026\" target=\"_blank\" title=\"IQSS 2026 - e-Satis +48h MCO : Rapport - Mesure de la satisfaction et de l’expérience rapportée par les patients hospitalisés en médecine chirurgie ou obstétrique - Bilan de 10 années d'enquête nationale 2026\"> rapport </a>&#xa0;fait le bilan sur 10 ans du recueil e-Satis +48h MCO, de l’évolution de la participation des établissements de santé et des patients, et des résultats par établissements.<br />\n     Il présente les freins et les leviers constatés, et les évolutions envisageables de l’enquête.</p>\n  </div>",
-      "date": "Fri, 28 Aug 2026 11:19:06 +0200",
-      "link": "https://www.has-sante.fr/jcms/p_4359284/fr/mesure-de-la-satisfaction-et-de-l-experience-rapportee-par-les-patients-hospitalises-en-medecine-chirurgie-ou-obstetrique-bilan-de-10-annees-d-enquete-nationale",
-      "source": "HAS - Recommandations et guides"
-    },
-    {
-      "title": "Intérêt des techniques d’amplification des acides nucléiques (TAAN) multiplex dans la prise en charge médicale du sepsis",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p>La Haute Autorité de santé (HAS) a évalué l’intérêt des techniques d’amplification des acides nucléiques (TAAN) dans la prise en charge du sepsis ou du choc septique sans autre point d’appel infectieux. Elle est favorable à l’inscription à la NABM d’une TAAN multiplex sur hémocultures positives, proposant un panel bactérien/<em>Candida</em>, chez les patients hospitalisés à haut risque de bactéries multirésistantes et les enfants de moins de 6 mois. Ce test vise à accélérer l’identification des agents infectieux et de certains marqueurs de résistance afin d’adapter plus précocement le traitement. Il complète, sans les remplacer, la culture et l’antibiogramme ou l’antifongigramme. Les TAAN simplex sur sang conservent une place dans certaines situations ciblées.&#xa0;</p>\n  </div>",
-      "date": "Fri, 17 Jul 2026 15:15:03 +0200",
-      "link": "https://www.has-sante.fr/jcms/p_4202356/fr/interet-des-techniques-d-amplification-des-acides-nucleiques-taan-multiplex-dans-la-prise-en-charge-medicale-du-sepsis",
-      "source": "HAS - Recommandations et guides"
-    },
-    {
-      "title": "Intérêts des techniques d’amplifications des acides nucléiques (TAAN) dans la prise en charge médicale des personnes migrantes",
-      "summary": "<div class=\"wysiwyg feed\">\n   <p>Techniques d’amplifications des acides nucléiques (TAAN)&#xa0;; Polymerase chain reaction (PCR)&#xa0;; simplex&#xa0;; multiplex&#xa0;; dépistage, bilan de santé&#xa0;; migrant&#xa0;; personne migrante&#xa0;; primo-arrivant&#xa0;; maladie infectieuse et tropicale&#xa0;; tuberculose&#xa0;; hépatites virales A, B, C ; paludisme&#xa0;; VIH ; <em>Chlamydiae trachomatis</em>/gonocoque&#xa0;; syphilis&#xa0;; HTLV-1&#xa0;; varicelle&#xa0;; tétanos&#xa0;; parasitoses&#xa0;; schistosomiase&#xa0;; strongyloïdose&#xa0;; maladie de Chagas&#xa0;;<strong> </strong>filariose&#xa0;; agents pathogènes&#xa0;; agents infectieux&#xa0;; bactéries&#xa0;; parasites&#xa0;; virus&#xa0;; performances diagnostiques&#xa0;; conditions de réalisation</p>\n  </div>",
-      "date": "Fri, 11 Dec 2026 11:14:40 +0100",
-      "link": "https://www.has-sante.fr/jcms/p_4633263/fr/interets-des-techniques-d-amplifications-des-acides-nucleiques-taan-dans-la-prise-en-charge-medicale-des-personnes-migrantes",
-      "source": "HAS - Recommandations et guides"
-    }
-  ]
-}
+[
+  {
+    "title": "Mesure de l’expérience rapportée par les patients sur l'hygiène des mains",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p>L’expérimentation s'est déroulée du 22 mai 2023 au 31 janvier 2024. En mars 2026 le questionnaire validé a été déployé au niveau national auprès de l’ensemble des établissements de santé concernés pour une durée de trois mois. En novembre 2026 un<span style=\"font-size: 1rem;\"> <a class=\"ctxTooltipCard\" href=\"https://www.has-sante.fr/jcms/p_4621200/fr/mesure-de-l-experience-rapportee-par-les-patients-sur-l-hygiene-des-mains-en-mco-rapport-de-developpement-novembre-2026\" title=\"Mesure de l’expérience rapportée par les patients sur l’hygiène des mains en MCO » - Rapport de développement - novembre 2026\"> rapport de développement </a> de l’indicateur est publié et les établissements de santé qui ont participé à l’expérimentation ont reçu des résultats détaillés individuels par mail.</span></p>\n   <p>&#xa0;</p>\n  </div>",
+    "date": "Wed, 5 Apr 2023 18:18:26 +0200",
+    "link": "https://www.has-sante.fr/jcms/p_3425934/fr/mesure-de-l-experience-rapportee-par-les-patients-sur-l-hygiene-des-mains",
+    "source": "HAS - Recommandations et guides"
+  },
+  {
+    "title": "Grippe saisonnière : Évaluation de la pertinence d'une obligation vaccinale",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p>Dans le cadre d’une saisine ministérielle, la HAS a évalué la pertinence d’une obligation vaccinale annuelle contre la grippe saisonnière. Elle recommande le maintien de la recommandation vaccinale antigrippale en vigueur pour les personnes âgées en collectivité, sans obligation vaccinale. Pour les professionnels des secteurs sanitaire et médico-social, la HAS recommande d’instaurer progressivement une obligation vaccinale en priorisant les EHPAD et USLD.</p>\n  </div>",
+    "date": "Wed, 22 Oct 2025 15:30:39 +0200",
+    "link": "https://www.has-sante.fr/jcms/p_3701698/fr/grippe-saisonniere-evaluation-de-la-pertinence-d-une-obligation-vaccinale",
+    "source": "HAS - Recommandations et guides"
+  },
+  {
+    "title": "Analyse des déclarations d'EIGS en lien avec les établissements d'hébergement pour personnes âgées dépendantes (Ehpad)",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p>Les Ehpad accueillent plus de 573 000 personnes âgées dépendantes en France, mais les évaluations de la HAS montrent que leur démarche qualité et leur gestion des risques restent perfectibles. Si l’organisation des procédures de signalement des événements indésirables est globalement en place, leur mise en œuvre effective demeure insuffisante. Afin d’identifier les principales causes de ces événements et d’aider les établissements à améliorer la qualité et la sécurité des soins, la HAS a analysé les déclarations les concernant.</p>\n  </div>",
+    "date": "Wed, 1 Jul 2026 12:49:42 +0200",
+    "link": "https://www.has-sante.fr/jcms/p_4126767/fr/analyse-des-declarations-d-eigs-en-lien-avec-les-etablissements-d-hebergement-pour-personnes-agees-dependantes-ehpad",
+    "source": "HAS - Recommandations et guides"
+  },
+  {
+    "title": "Accréditation des médecins et des équipes médicales : la HAS vient à votre rencontre",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p><span>La Haute Autorité de santé (HAS) se mobilise dans le cadre de la </span><a href=\"https://www.has-sante.fr/jcms/p_3516983/fr/ameliorer-la-securite-des-patients-et-des-residents-feuille-de-route-2023-2025\"><span>feuille de route nationale 2023-2025 du Ministère de la Santé et de la Prévention « Améliorer la sécurité des patients et des résidents »</span></a><span>.</span><span>&#xa0;</span></p>\n   <p><span>Une des actions menées a pour but de renforcer la communication sur le programme d’accréditation des médecins et des équipes médicales, notamment auprès des professionnels concernés. Ainsi, la HAS propose de venir à leur rencontre, dans leur établissement, pour échanger sur la démarche, partager des expériences d’équipes accréditées et répondre à leurs questions (dont l’articulation avec d’autres dispositifs tels que la certification des ES ou la certification périodique des professionnels de santé).  </span><span>&#xa0;</span></p>\n  </div>",
+    "date": "Tue, 9 Jul 2024 15:09:21 +0200",
+    "link": "https://www.has-sante.fr/jcms/p_3529688/fr/accreditation-des-medecins-et-des-equipes-medicales-la-has-vient-a-votre-rencontre",
+    "source": "HAS - Actualités"
+  },
+  {
+    "title": "Santé sexuelle et reproductive : fertilité et santé globale, exploration d’une infertilité, consultation préconceptionnelle",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p>La Haute Autorité de santé (HAS) publie une recommandation de bonne pratique visant à favoriser le dialogue sur la fertilité, à améliorer la santé reproductive et à accompagner les personnes en âge de procréer dans leurs choix, grâce à une approche personnalisée et adaptée à leurs besoins.</p>\n  </div>",
+    "date": "Tue, 24 Jun 2025 10:07:27 +0200",
+    "link": "https://www.has-sante.fr/jcms/p_3632767/fr/sante-sexuelle-et-reproductive-fertilite-et-sante-globale-exploration-d-une-infertilite-consultation-preconceptionnelle",
+    "source": "HAS - Recommandations et guides"
+  },
+  {
+    "title": "Analyse des déclarations d’EIGS liés aux gaz à usage médical",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p>Les gaz à usage médical (notamment, oxygène, MEOPA et monoxyde d’azote) sont utilisés dans des contextes de soins de plus en plus diversifiés, au sein des établissements sanitaires mais aussi des établissements médico-sociaux ou du domicile des patients. La diversification des usages s'accompagne donc d'une multiplication des lieux d'utilisation, des équipements, des modalités de stockage, de maintenance et de distribution et des acteurs impliqués dans leur mise en œuvre. En outre, la coexistence de gaz à usage médical relevant de statuts réglementaires différents – médicaments ou dispositifs médicaux – implique des responsabilités, des exigences de sécurité, de traçabilité et de gestion distinctes, ajoutant ainsi un niveau supplémentaire de complexité organisationnelle.</p>\n  </div>",
+    "date": "Tue, 13 Oct 2026 13:54:20 +0200",
+    "link": "https://www.has-sante.fr/jcms/p_4584132/fr/analyse-des-declarations-d-eigs-lies-aux-gaz-a-usage-medical",
+    "source": "HAS - Recommandations et guides"
+  },
+  {
+    "title": "Parcours d’accompagnement préventif (PAP) et dispositif affections de longues durées (ALD) : critères médicaux d’admission - Note de cadrage",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p>L<strong>a prévention en santé</strong> est l’ensemble des actions menées dans le but d’améliorer la santé publique. L’objectif est d’éviter l’apparition de troubles ou maladies qui pourraient affecter la population et de faire progresser son état de santé général.</p>\n   <p>L’article 54 de la LFSS pour 2026 prévoit la création d’un « parcours d’accompagnement préventif sur prescription médicale » pour les « assurés sociaux souffrant d’une pathologie à risque d’évolution vers une affection » de longue durée (ALD).</p>\n   <p>Dans ce contexte, la Haute&#xa0;Autorité de santé&#xa0;(HAS)&#xa0;a été saisie par le ministère des Solidarités et de la Santé afin d’identifier «&#xa0;des critères médicaux ouvrant droit à une prise en charge au titre du statut créé par l’article 54 de la LFSS pour 2026 » dans le cadre d’un parcours d’accompagnement préventif (PAP).</p>\n  </div>",
+    "date": "Thu, 30 Jul 2026 10:44:56 +0200",
+    "link": "https://www.has-sante.fr/jcms/p_4259839/fr/parcours-d-accompagnement-preventif-pap-et-dispositif-affections-de-longues-durees-ald-criteres-medicaux-d-admission-note-de-cadrage",
+    "source": "HAS - Recommandations et guides"
+  },
+  {
+    "title": "Stratégies de vaccination contre la COVID-19 et la grippe saisonnière",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p>La COVID-19 et la grippe saisonnière peuvent être graves chez les personnes âgées. mCOMBRIAX est un vaccin combiné indiqué pour l’immunisation active contre la grippe saisonnière et la COVID-19 chez les personnes âgées de 50 ans et plus.&#xa0; Le laboratoire Moderna revendique l’utilisation préférentielle pour la vaccination contre la grippe saisonnière chez les personnes âgées de 65 ans et plus, au même titre qu’EFLUELDA et FLUAD. La HAS ne recommande pas à ce stade son intégration à la stratégie antigrippale, en l’absence notamment de données d’efficacité clinique propres à ce vaccin et une réactogénicité plus fréquente.</p>\n  </div>",
+    "date": "Thu, 3 Dec 2026 16:20:42 +0100",
+    "link": "https://www.has-sante.fr/jcms/p_4627140/fr/strategies-de-vaccination-contre-la-covid-19-et-la-grippe-saisonniere",
+    "source": "HAS - Recommandations et guides"
+  },
+  {
+    "title": "Stratégie de vaccination contre la COVID-19",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p>La Haute Autorité de santé (HAS) intègre le vaccin à ARN messager mNEXSPIKE dans la stratégie vaccinale contre la COVID-19 en France, chez les personnes âgées de 30 ans et plus pour lesquelles la vaccination est recommandée. En raison des données très limitées disponibles pendant la grossesse, son utilisation n’est pas recommandée chez les femmes enceintes. Ce nouveau vaccin contribue à diversifier l’offre vaccinale contre la COVID-19.</p>\n  </div>",
+    "date": "Thu, 3 Dec 2026 16:14:13 +0100",
+    "link": "https://www.has-sante.fr/jcms/p_4627136/fr/strategie-de-vaccination-contre-la-covid-19",
+    "source": "HAS - Recommandations et guides"
+  },
+  {
+    "title": "IA en contexte de soins : accompagner le bon usage avec le guide CNIL et HAS",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p>Avec la publication du guide « IA en contexte de soins : accompagner le bon usage » qu’elles ont conjointement élaboré, la Haute Autorité de santé (HAS) et la Commission nationale de l'informatique et des libertés (CNIL) se mobilisent pour accompagner les acteurs de la santé en clarifiant les règles et les bonnes pratiques.</p>\n  </div>",
+    "date": "Thu, 26 Nov 2026 11:32:44 +0100",
+    "link": "https://www.has-sante.fr/jcms/p_4619832/fr/ia-en-contexte-de-soins-accompagner-le-bon-usage-avec-le-guide-cnil-et-has",
+    "source": "HAS - Recommandations et guides"
+  },
+  {
+    "title": "Renforcer l'acceptabilité et l'utilisation du calcul économique dans la décision publique en santé – Note de cadrage",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p>Ce projet vise à clarifier et renforcer la place du calcul économique dans la décision publique en santé, en particulier pour la tarification des produits de santé et l’adoption des interventions de prévention et de promotion de la santé. Il est attendu que cette réflexion et les préconisations qui en découleront participent à une meilleure compréhension de ce qu’est le calcul économique en santé, afin de renforcer son utilisation dans la décision publique.</p>\n   <p>En particulier, ce travail apportera un éclairage sur trois problématiques.</p>\n   <ul>\n    <li>Faciliter l’appropriation des avis économiques relatifs aux produits de santé et du raisonnement économique pour l’adoption des interventions de PPS.</li>\n    <li>Identifier les caractéristiques des produits de santé et des interventions de santé publique pour lesquels le calcul économique est le plus pertinent.</li>\n    <li>Donner des clés d’interprétation des résultats du calcul économique en santé.</li>\n   </ul>\n   <p>Ce travail conjoint de la Commission d’évaluation économique et de santé publique (CEESP) et du Service évaluation économique (SEE) de la HAS mobilise plusieurs méthodes en fonction des questions traitées&#xa0;: recherche documentaire, focus groupe, consultation d’experts, appel à contributions des acteurs du système de santé ou de l’évaluation économique en santé.</p>\n   <p>Le projet donnera lieu à deux rapports de synthèse et de préconisations, respectivement consacrés à la tarification des produits de santé et à la décision en santé publique.</p>\n  </div>",
+    "date": "Thu, 23 Jul 2026 16:36:23 +0200",
+    "link": "https://www.has-sante.fr/jcms/p_4231835/fr/renforcer-l-acceptabilite-et-l-utilisation-du-calcul-economique-dans-la-decision-publique-en-sante-note-de-cadrage",
+    "source": "HAS - Recommandations et guides"
+  },
+  {
+    "title": "Stratégie de vaccination contre la Covid-19. Place du vaccin ARNm COMIRNATY 10 µg chez les enfants âgés de 6 mois à 4 ans dans la stratégie vaccinale en remplacement de la formulation 3 µg",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p>La HAS évalue la place du vaccin à ARNm COMIRNATY 10 µg (Pfizer) contre la COVID-19 chez les nourrissons et enfants âgés de 6 mois à 4 ans. Elle considère que ce vaccin peut être utilisé dans le cadre de son AMM en remplacement de la formulation pédiatrique 3 µg chez les enfants à risque de forme grave ou vivant dans l'entourage de personnes immunodéprimées</p>\n   <p>&#xa0;</p>\n  </div>",
+    "date": "Thu, 23 Jul 2026 11:50:19 +0200",
+    "link": "https://www.has-sante.fr/jcms/p_4231706/fr/strategie-de-vaccination-contre-la-covid-19-place-du-vaccin-arnm-comirnaty-10-g-chez-les-enfants-ages-de-6-mois-a-4-ans-dans-la-strategie-vaccinale-en-remplacement-de-la-formulation-3-g",
+    "source": "HAS - Recommandations et guides"
+  },
+  {
+    "title": "Dépistage néonatal de cinq maladies lysosomales et peroxysomales : Évaluation a priori de l’opportunité d’un dépistage à la naissance en population générale en France - Note de cadrage",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p>La présente note de cadrage décrit la méthodologie qui sera utilisée pour évaluer la pertinence d'inclure l’adrénoleucodystrophie liée à l’X, la leucodystrophie métachromatique (LDM), la maladie de Pompe (MP), la mucopolysaccharidose de type I (MPSI) et le déficit en lipase acide lysosomale (DLAL) dans le programme de DNN. La recommandation de santé publique suivra le processus décrit dans le guide méthodologique HAS sur le DNN.</p>\n  </div>",
+    "date": "Thu, 20 Nov 2025 14:05:15 +0100",
+    "link": "https://www.has-sante.fr/jcms/p_3742023/fr/depistage-neonatal-de-cinq-maladies-lysosomales-et-peroxysomales-evaluation-a-priori-de-l-opportunite-d-un-depistage-a-la-naissance-en-population-generale-en-france-note-de-cadrage",
+    "source": "HAS - Recommandations et guides"
+  },
+  {
+    "title": "Élaboration d’une stratégie vaccinale contre l’encéphalite à tiques (TBE) chez les sujets à risque d’exposition au virus de l’encéphalite à tiques (TBEV)",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p>Face à l’augmentation du nombre de cas autochtones d’encéphalite à tiques et à l’extension des zones de circulation du virus en France, la Haute Autorité de santé définit une stratégie vaccinale ciblée qui distingue les expositions professionnelles et non professionnelles. La vaccination est recommandée aux professionnels exposés à un risque élevé de piqûres de tiques dans les régions de circulation active du virus et peut être proposée, dès l’âge de 3 ans, après évaluation individuelle du risque, aux personnes exposées dans leur lieu de résidence, lors de séjours ou d’activités de loisirs. Elle complète les mesures de protection contre les piqûres de tiques et de prévention de l’exposition alimentaire.<sup> </sup></p>\n  </div>",
+    "date": "Thu, 2 Oct 2025 14:14:03 +0200",
+    "link": "https://www.has-sante.fr/jcms/p_3689262/fr/elaboration-d-une-strategie-vaccinale-contre-l-encephalite-a-tiques-tbe-chez-les-sujets-a-risque-d-exposition-au-virus-de-l-encephalite-a-tiques-tbev",
+    "source": "HAS - Recommandations et guides"
+  },
+  {
+    "title": "Évaluation des stratégies de prévention de la carie dentaire",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p>À la demande de la Caisse nationale de l’Assurance Maladie (Cnam), la Haute Autorité de santé (HAS) actualise les stratégies nationales de prévention des caries dentaires. Elle définit un parcours de prévention précoce et gradué selon le risque carieux, précisant les publics prioritaires, l’âge du premier contact préventif, la fréquence des examens et les interventions recommandées. L’objectif est d’améliorer le suivi bucco-dentaire et de réduire les inégalités d’accès à la prévention et aux soins.</p>\n  </div>",
+    "date": "Thu, 13 Nov 2025 11:01:36 +0100",
+    "link": "https://www.has-sante.fr/jcms/p_3737852/fr/evaluation-des-strategies-de-prevention-de-la-carie-dentaire",
+    "source": "HAS - Recommandations et guides"
+  },
+  {
+    "title": "Vaccination contre les infections invasives à pneumocoques : place du vaccin CAPVAXIVE - Recommandation",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p>La HAS a évalué la place du vaccin CAPVAXIVE (VPC21) dans la stratégie de vaccination contre les infections invasives à pneumocoques chez les enfants et adolescents à risque âgés de 2 à moins de 18 ans. Elle définit les populations susceptibles d’en bénéficier ainsi que ses modalités d’utilisation après la réalisation d’un schéma vaccinal pneumococcique complet.</p>\n  </div>",
+    "date": "Thu, 12 Nov 2026 15:12:25 +0100",
+    "link": "https://www.has-sante.fr/jcms/p_4606429/fr/vaccination-contre-les-infections-invasives-a-pneumocoques-place-du-vaccin-capvaxive-recommandation",
+    "source": "HAS - Recommandations et guides"
+  },
+  {
+    "title": "Dépistage du cytomégalovirus au 1er trimestre de la grossesse : prise en charge et suivi",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p><span>La HAS précise le parcours de prise en charge face au risque d'infection à cytomégalovirus (CMV) pendant la grossesse: les mesures d’hygiène à adopter dès le projet de grossesse pour toutes les femmes, l’interprétation des sérologies et la conduite à tenir en cas de primo-infection maternelle. Cette fiche détaille également les modalités de traitement, d’amniocentèse et de suivi obstétrical afin de réduire le risque de transmission au fœtus et de séquelles.</span></p>\n  </div>",
+    "date": "Mon, 24 Nov 2025 13:28:39 +0100",
+    "link": "https://www.has-sante.fr/jcms/p_3748990/fr/depistage-du-cytomegalovirus-au-1er-trimestre-de-la-grossesse-prise-en-charge-et-suivi",
+    "source": "HAS - Recommandations et guides"
+  },
+  {
+    "title": "Révision de la  stratégie de  vaccination contre  les infections  invasives à  pneumocoques - Place des vaccins à haute valence PREVENAR 20 chez les  nourrissons, les enfants et les  adultes, et CAPVAXIVE chez les  adultes",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p>La HAS définit la place des nouveaux vaccins disponibles dans un contexte d’évolution des infections et des sérotypes en circulation. Elle recommande désormais l’utilisation du vaccin PREVENAR 20 (VPC20) chez les nourrissons et les enfants à risque, et le recours préférentiel au CAPVAXIVE (VPC21) chez les adultes à risque et les personnes âgées de 65 ans et plus.</p>\n  </div>",
+    "date": "Mon, 14 Apr 2025 15:15:03 +0200",
+    "link": "https://www.has-sante.fr/jcms/p_3601959/fr/revision-de-la-strategie-de-vaccination-contre-les-infections-invasives-a-pneumocoques-place-des-vaccins-a-haute-valence-prevenar-20-chez-les-nourrissons-les-enfants-et-les-adultes-et-capvaxive-chez-les-adultes",
+    "source": "HAS - Recommandations et guides"
+  },
+  {
+    "title": "Risque cardiovasculaire global : évaluation et prise en charge en médecine de premier recours - Prévention primaire et prévention secondaire",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p>Les objectifs de ces recommandations sont, dans le cadre de la médecine de premier recours :</p>\n   <ul>\n    <li>d’évaluer la pertinence de l’utilisation d’un outil d’évaluation du risque cardiovasculaire en prévention primaire et, le cas échéant, adopter un outil suffisamment compatible avec la population française pour détecter le risque cardiovasculaire ;</li>\n    <li>de définir une stratégie de prise en soins non médicamenteuse associée ou non à un traitement médicamenteux, en prévention primaire et secondaire d’un patient à risque cardiovasculaire ;</li>\n    <li>de proposer une stratégie de prévention basée sur une approche centrée patient et une démarche EBM (Evidence-Based Medicine) qui intègre la perspective et les préférences du patient dans le cadre d’un processus de prise de décision partagée.</li>\n   </ul>\n  </div>",
+    "date": "Mon, 12 Apr 2021 15:02:43 +0200",
+    "link": "https://www.has-sante.fr/jcms/p_3260825/fr/risque-cardiovasculaire-global-evaluation-et-prise-en-charge-en-medecine-de-premier-recours-prevention-primaire-et-prevention-secondaire",
+    "source": "HAS - Recommandations et guides"
+  },
+  {
+    "title": "Recommandation vaccinale contre la varicelle chez les nourrissons de 12 mois et plus – Note de cadrage",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p><span>La note de cadrage a été actualisée en octobre 2026. La publication de la recommandation est prévue pour le second semestre 2027.</span></p>\n  </div>",
+    "date": "Fri, 5 Dec 2025 12:21:04 +0100",
+    "link": "https://www.has-sante.fr/jcms/p_3777770/fr/recommandation-vaccinale-contre-la-varicelle-chez-les-nourrissons-de-12-mois-et-plus-note-de-cadrage",
+    "source": "HAS - Recommandations et guides"
+  },
+  {
+    "title": "Mesure de la satisfaction et de l’expérience rapportée par les patients hospitalisés en médecine, chirurgie ou obstétrique : bilan de 10 années d’enquête nationale",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p>Le <a class=\"ctxTooltipCard\" href=\"https://www.has-sante.fr/jcms/p_4359213/fr/iqss-2026-e-satis-48h-mco-rapport-mesure-de-la-satisfaction-et-de-l-experience-rapportee-par-les-patients-hospitalises-en-medecine-chirurgie-ou-obstetrique-bilan-de-10-annees-d-enquete-nationale-2026\" target=\"_blank\" title=\"IQSS 2026 - e-Satis +48h MCO : Rapport - Mesure de la satisfaction et de l’expérience rapportée par les patients hospitalisés en médecine chirurgie ou obstétrique - Bilan de 10 années d'enquête nationale 2026\"> rapport </a>&#xa0;fait le bilan sur 10 ans du recueil e-Satis +48h MCO, de l’évolution de la participation des établissements de santé et des patients, et des résultats par établissements.<br />\n     Il présente les freins et les leviers constatés, et les évolutions envisageables de l’enquête.</p>\n  </div>",
+    "date": "Fri, 28 Aug 2026 11:19:06 +0200",
+    "link": "https://www.has-sante.fr/jcms/p_4359284/fr/mesure-de-la-satisfaction-et-de-l-experience-rapportee-par-les-patients-hospitalises-en-medecine-chirurgie-ou-obstetrique-bilan-de-10-annees-d-enquete-nationale",
+    "source": "HAS - Recommandations et guides"
+  },
+  {
+    "title": "Intérêt des techniques d’amplification des acides nucléiques (TAAN) multiplex dans la prise en charge médicale du sepsis",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p>La Haute Autorité de santé (HAS) a évalué l’intérêt des techniques d’amplification des acides nucléiques (TAAN) dans la prise en charge du sepsis ou du choc septique sans autre point d’appel infectieux. Elle est favorable à l’inscription à la NABM d’une TAAN multiplex sur hémocultures positives, proposant un panel bactérien/<em>Candida</em>, chez les patients hospitalisés à haut risque de bactéries multirésistantes et les enfants de moins de 6 mois. Ce test vise à accélérer l’identification des agents infectieux et de certains marqueurs de résistance afin d’adapter plus précocement le traitement. Il complète, sans les remplacer, la culture et l’antibiogramme ou l’antifongigramme. Les TAAN simplex sur sang conservent une place dans certaines situations ciblées.&#xa0;</p>\n  </div>",
+    "date": "Fri, 17 Jul 2026 15:15:03 +0200",
+    "link": "https://www.has-sante.fr/jcms/p_4202356/fr/interet-des-techniques-d-amplification-des-acides-nucleiques-taan-multiplex-dans-la-prise-en-charge-medicale-du-sepsis",
+    "source": "HAS - Recommandations et guides"
+  },
+  {
+    "title": "Intérêts des techniques d’amplifications des acides nucléiques (TAAN) dans la prise en charge médicale des personnes migrantes",
+    "summary": "<div class=\"wysiwyg feed\">\n   <p>Techniques d’amplifications des acides nucléiques (TAAN)&#xa0;; Polymerase chain reaction (PCR)&#xa0;; simplex&#xa0;; multiplex&#xa0;; dépistage, bilan de santé&#xa0;; migrant&#xa0;; personne migrante&#xa0;; primo-arrivant&#xa0;; maladie infectieuse et tropicale&#xa0;; tuberculose&#xa0;; hépatites virales A, B, C ; paludisme&#xa0;; VIH ; <em>Chlamydiae trachomatis</em>/gonocoque&#xa0;; syphilis&#xa0;; HTLV-1&#xa0;; varicelle&#xa0;; tétanos&#xa0;; parasitoses&#xa0;; schistosomiase&#xa0;; strongyloïdose&#xa0;; maladie de Chagas&#xa0;;<strong> </strong>filariose&#xa0;; agents pathogènes&#xa0;; agents infectieux&#xa0;; bactéries&#xa0;; parasites&#xa0;; virus&#xa0;; performances diagnostiques&#xa0;; conditions de réalisation</p>\n  </div>",
+    "date": "Fri, 11 Dec 2026 11:14:40 +0100",
+    "link": "https://www.has-sante.fr/jcms/p_4633263/fr/interets-des-techniques-d-amplifications-des-acides-nucleiques-taan-dans-la-prise-en-charge-medicale-des-personnes-migrantes",
+    "source": "HAS - Recommandations et guides"
+  }
+]
