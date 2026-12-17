@@ -1,131 +1,92 @@
-import feedparser
+
+import os
 import json
-import re
-import hashlib
+import logging
 from datetime import datetime, timezone
-from pathlib import Path
-from urllib.request import Request, urlopen
 
-# VEILLE OFFICINE - Version initiale
-# Les flux sont des sources officielles.
-# Les sources sans flux vérifié seront ajoutées ensuite.
+import feedparser
 
+# Sources RSS actuellement configurées.
 SOURCES = {
-    "HAS - Recommandations et guides":
-        "https://www.has-sante.fr/feed/Rss2.jsp?id=p_3081452",
-    "HAS - Actualités":
-        "https://www.has-sante.fr/feed/Rss2.jsp?id=p_3081656",
-    "Santé publique France":
-        "https://www.santepubliquefrance.fr/rss",
-    "ANSES":
-        "https://www.anses.fr/fr/rss.xml",
-}
-
-SOURCES_A_COMPLETER = {
-    "Légifrance / Journal officiel",
-    "ANSM",
-    "Assurance maladie / Ameli",
-    "Ministère de la Santé",
-    "EUR-Lex",
-    "CEPS",
-    "HCSP",
-    "Vaccination Info Service",
+    "HAS - Recommandations et guides": "https://www.has-sante.fr/feed/Rss2.jsp?id=p_3081452",
+    "HAS - Actualités": "https://www.has-sante.fr/feed/Rss2.jsp?id=p_3081656",
+    "Santé publique France": "https://www.santepubliquefrance.fr/rss",
+    "ANSES": "https://www.anses.fr/fr/rss.xml",
 }
 
 MOTS_CLES = [
-    "pharmacie", "pharmacien", "officine", "médicament",
-    "dispensation", "prescription", "remboursement",
-    "vaccination", "vaccin", "calendrier vaccinal",
-    "grippe", "covid", "pneumocoque", "zona",
-    "méningocoque", "hpv", "papillomavirus",
-    "coqueluche", "rougeole", "vrs", "bronchiolite",
-    "grossesse", "immunodépression", "personnes âgées",
-    "rupture", "indisponibilité", "pharmacovigilance",
-    "dispositif médical", "convention pharmaceutique",
-    "rémunération", "honoraires", "santé publique"
+    "pharmacie", "pharmacien", "officine", "vaccin", "vaccination",
+    "médicament", "medicament", "santé", "sante", "grippe",
+    "covid", "pneumocoque", "zona", "méningocoque", "meningocoque",
+    "hpv", "coqueluche", "rougeole", "bronchiolite", "vrs",
+    "grossesse", "immunodépression", "immunodepression",
+    "personnes âgées", "personnes agees"
 ]
 
-DOSSIER = Path("archives")
-DOSSIER.mkdir(exist_ok=True)
-FICHIER = DOSSIER / "publications.json"
-
-
-def charger_archives():
-    if FICHIER.exists():
-        return json.loads(FICHIER.read_text(encoding="utf-8"))
-    return {}
-
-
-def est_pertinent(texte):
+def contient_un_mot_cle(texte):
     texte = texte.lower()
     return any(mot in texte for mot in MOTS_CLES)
 
-
 def collecter():
-    archives = charger_archives()
-    nouveaux = []
+    publications = []
+    erreurs = []
 
-    for nom, url in SOURCES.items():
+    for nom_source, adresse in SOURCES.items():
+        print(f"Lecture de la source : {nom_source}")
+
         try:
-            requete = Request(
-                url,
-                headers={"User-Agent": "VeilleOfficine/1.0"}
-            )
-            with urlopen(requete, timeout=25) as reponse:
-                contenu = reponse.read()
+            flux = feedparser.parse(adresse)
 
-            flux = feedparser.parse(contenu)
+            if getattr(flux, "bozo", False):
+                print(f"Attention : flux possiblement incomplet : {nom_source}")
 
-            for entree in flux.entries:
-                titre = entree.get("title", "").strip()
-                lien = entree.get("link", "").strip()
-                resume = re.sub(
-                    r"<[^>]+>", " ",
-                    entree.get("summary", "")
-                ).strip()
+            for article in flux.entries:
+                titre = article.get("title", "Sans titre")
+                resume = article.get("summary", "")
+                lien = article.get("link", "")
+                date = article.get("published", article.get("updated", ""))
 
-                texte = titre + " " + resume
+                texte = f"{titre} {resume}"
 
-                if not titre or not lien or not est_pertinent(texte):
+                if not contient_un_mot_cle(texte):
                     continue
 
-                identifiant = hashlib.sha256(
-                    lien.encode("utf-8")
-                ).hexdigest()
-
-                if identifiant in archives:
-                    continue
-
-                publication = {
-                    "source": nom,
-                    "titre": titre,
-                    "resume": resume,
-                    "lien_officiel": lien,
-                    "date_publication": entree.get(
-                        "published", "Date non précisée"
-                    ),
-                    "date_collecte": datetime.now(
-                        timezone.utc
-                    ).isoformat(),
-                    "statut_juridique": "À vérifier",
-                    "priorite": "À qualifier",
-                    "analyse_officine": "Analyse à réaliser",
-                }
-
-                archives[identifiant] = publication
-                nouveaux.append(publication)
+                publications.append({
+                    "title": titre,
+                    "summary": resume,
+                    "date": date,
+                    "link": lien,
+                    "source": nom_source
+                })
 
         except Exception as erreur:
-            print(f"Erreur sur {nom}: {erreur}")
+            message = f"{nom_source} : {erreur}"
+            erreurs.append(message)
+            print(f"Erreur : {message}")
 
-    FICHIER.write_text(
-        json.dumps(archives, ensure_ascii=False, indent=2),
-        encoding="utf-8"
-    )
+    # Éviter les doublons en utilisant le lien.
+    uniques = {}
+    for publication in publications:
+        cle = publication["link"] or publication["title"]
+        uniques[cle] = publication
 
-    print(f"{len(nouveaux)} nouvelle(s) publication(s).")
-    return nouveaux
+    resultat = list(uniques.values())
+    resultat.sort(key=lambda article: article["date"], reverse=True)
 
+    os.makedirs("archives", exist_ok=True)
+
+    donnees = {
+        "date_collecte": datetime.now(timezone.utc).isoformat(),
+        "nombre_publications": len(resultat),
+        "erreurs": erreurs,
+        "publications": resultat
+    }
+
+    with open("archives/publications.json", "w", encoding="utf-8") as fichier:
+        json.dump(donnees, fichier, ensure_ascii=False, indent=2)
+
+    print(f"Collecte terminée : {len(resultat)} publication(s).")
+    print("Fichier créé : archives/publications.json")
 
 if __name__ == "__main__":
     collecter()
