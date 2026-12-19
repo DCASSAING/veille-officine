@@ -2,6 +2,8 @@ import os
 import json
 import html
 import time
+import re
+from urllib.parse import urljoin
 from datetime import datetime, timezone
 
 import feedparser
@@ -21,6 +23,13 @@ SOURCES = {
     "HAS - Actualités": "https://www.has-sante.fr/feed/Rss2.jsp?id=p_3081656",
     "Santé publique France": "https://www.santepubliquefrance.fr/rss",
     "ANSES": "https://www.anses.fr/fr/rss.xml",
+}
+
+PAGES_OFFICIELLES = {
+    "ANSM - Informations de sécurité": "https://ansm.sante.fr/informations-de-securite/",
+    "ANSM - Actualités": "https://ansm.sante.fr/actualites/a-la-une",
+    "Assurance Maladie - Actualités pharmaciens": "https://www.ameli.fr/pharmacien/actualites",
+    "FSPF - Actualités": "https://www.fspf.fr/actualites/",
 }
 
 MOTS_CLES = [
@@ -279,6 +288,65 @@ def collecter_rss():
     return publications
 
 
+
+def extraire_date_texte(texte):
+    motif = (
+        r"\b(?:0?[1-9]|[12][0-9]|3[01])\s+"
+        r"(?:janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|"
+        r"septembre|octobre|novembre|décembre|decembre)\s+20\d{2}\b"
+    )
+    resultat = re.search(motif, texte or "", flags=re.IGNORECASE)
+    return resultat.group(0) if resultat else ""
+
+
+def collecter_pages_officielles():
+    publications = []
+    session = requests.Session()
+    session.headers.update({"User-Agent": "Mozilla/5.0 (compatible; VeilleOfficine/1.0)"})
+    domaines = ("https://ansm.sante.fr/", "https://www.ameli.fr/", "https://www.fspf.fr/")
+
+    for nom_source, adresse in PAGES_OFFICIELLES.items():
+        print(f"Lecture de la page officielle : {nom_source}")
+        try:
+            reponse = session.get(adresse, timeout=30)
+            reponse.raise_for_status()
+            soup = BeautifulSoup(reponse.text, "html.parser")
+            liens_vus = set()
+
+            for lien in soup.find_all("a", href=True):
+                titre = nettoyer_texte(lien.get_text(" ", strip=True))
+                url = urljoin(adresse, lien["href"]).split("#")[0].rstrip("/")
+                if not titre or len(titre) < 18 or url in liens_vus:
+                    continue
+                if not url.startswith(domaines) or url == adresse.rstrip("/"):
+                    continue
+                if any(x in url.lower() for x in (
+                    "/mentions-legales", "/contact", "/accessibilite",
+                    "/politique-de-confidentialite", "/category/"
+                )):
+                    continue
+
+                parent = lien.parent
+                contexte = nettoyer_texte(parent.get_text(" ", strip=True)) if parent else ""
+                resume = contexte if len(contexte) > len(titre) + 25 else titre
+                if contient_un_mot_cle(titre + " " + resume):
+                    publications.append({
+                        "title": titre,
+                        "summary": resume[:1800],
+                        "date": extraire_date_texte(contexte),
+                        "link": url,
+                        "source": nom_source,
+                    })
+                    liens_vus.add(url)
+
+            total = sum(1 for p in publications if p["source"] == nom_source)
+            print(f"{nom_source} : {total} publication(s) retenue(s).")
+        except Exception as erreur:
+            print(f"Erreur sur la page {nom_source} :", erreur)
+
+    return publications
+
+
 def sauvegarder(publications_nouvelles):
     os.makedirs("archives", exist_ok=True)
     chemin = "archives/publications.json"
@@ -317,6 +385,7 @@ def collecter():
 
     # Les flux RSS restent indépendants de Légifrance.
     publications.extend(collecter_rss())
+    publications.extend(collecter_pages_officielles())
 
     try:
         publications.extend(collecter_legifrance())
