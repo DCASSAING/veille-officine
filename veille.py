@@ -13,16 +13,16 @@ from bs4 import BeautifulSoup
 # API Légifrance - environnement Production
 URL_TOKEN = "https://oauth.piste.gouv.fr/api/oauth/token"
 URL_API = "https://api.piste.gouv.fr/dila/legifrance/lf-engine-app"
-
-# Nombre de derniers Journaux officiels à examiner à chaque collecte.
 NB_DERNIERS_JO = 5
 TAILLE_PAGE_JO = 100
 
+# Flux RSS officiels corrigés
 SOURCES = {
     "HAS - Recommandations et guides": "https://www.has-sante.fr/feed/Rss2.jsp?id=p_3081452",
     "HAS - Actualités": "https://www.has-sante.fr/feed/Rss2.jsp?id=p_3081656",
-    "Santé publique France": "https://www.santepubliquefrance.fr/rss",
-    "ANSES": "https://www.anses.fr/fr/rss.xml",
+    "Santé publique France - Actualités": "https://www.santepubliquefrance.fr/rss/news/1008",
+    "Santé publique France - Communiqués de presse": "https://www.santepubliquefrance.fr/rss/press-releases",
+    "ANSES": "https://www.anses.fr/fr/flux-actualites.rss",
 }
 
 PAGES_OFFICIELLES = {
@@ -45,7 +45,6 @@ MOTS_CLES = [
     "biologie", "antibiotique", "antibiotiques", "ordonnance",
     "vaccinal", "vaccinale", "vaccinaux", "vaccinales",
 ]
-
 CHAMPS_TEXTE = ["content", "html", "texte", "text", "visa", "notice", "texteSource"]
 
 
@@ -64,12 +63,10 @@ def nettoyer_texte(valeur):
 def obtenir_jeton(session):
     client_id = os.getenv("PISTE_CLIENT_ID")
     client_secret = os.getenv("PISTE_CLIENT_SECRET")
-
     if not client_id or not client_secret:
         raise RuntimeError(
             "Identifiants PISTE absents : vérifier PISTE_CLIENT_ID et PISTE_CLIENT_SECRET dans GitHub."
         )
-
     reponse = session.post(
         URL_TOKEN,
         data={
@@ -88,9 +85,8 @@ def obtenir_jeton(session):
 
 
 def appel_legifrance(session, jeton, chemin, donnees):
-    url = URL_API + chemin
     reponse = session.post(
-        url,
+        URL_API + chemin,
         headers={
             "Authorization": "Bearer " + jeton,
             "Accept": "application/json",
@@ -104,18 +100,12 @@ def appel_legifrance(session, jeton, chemin, donnees):
 
 
 def lister_textes_sommaire(arbre):
-    """Repère récursivement les identifiants JORFTEXT dans le sommaire."""
-    textes = []
-    deja_vus = set()
+    textes, deja_vus = [], set()
 
     def parcourir(noeud):
         if isinstance(noeud, dict):
             identifiant = noeud.get("id")
-            if (
-                isinstance(identifiant, str)
-                and identifiant.startswith("JORFTEXT")
-                and identifiant not in deja_vus
-            ):
+            if isinstance(identifiant, str) and identifiant.startswith("JORFTEXT") and identifiant not in deja_vus:
                 deja_vus.add(identifiant)
                 titre = noeud.get("titre") or noeud.get("title") or "Titre non renseigné"
                 textes.append((identifiant, str(titre)))
@@ -130,7 +120,6 @@ def lister_textes_sommaire(arbre):
 
 
 def extraire_champs_texte(donnees):
-    """Rassemble le texte utile renvoyé par l'API, quel que soit son niveau dans le JSON."""
     morceaux = []
 
     def parcourir(noeud):
@@ -145,9 +134,7 @@ def extraire_champs_texte(donnees):
                 parcourir(element)
 
     parcourir(donnees)
-
-    uniques = []
-    vus = set()
+    uniques, vus = [], set()
     for morceau in morceaux:
         morceau = morceau.strip()
         if morceau and morceau not in vus:
@@ -167,35 +154,21 @@ def collecter_legifrance():
     publications = []
     session = requests.Session()
     jeton = obtenir_jeton(session)
-
-    # La documentation officielle recommande cette séquence :
-    # lastNJo -> jorfCont -> jorf.
-    resultat = appel_legifrance(
-        session, jeton, "/consult/lastNJo", {"nbElement": NB_DERNIERS_JO}
-    )
+    resultat = appel_legifrance(session, jeton, "/consult/lastNJo", {"nbElement": NB_DERNIERS_JO})
     conteneurs = resultat.get("containers", [])
     print(f"Légifrance : {len(conteneurs)} Journal(aux) officiel(s) reçu(s).")
-
-    nombre_textes_lus = 0
-    nombre_textes_retenus = 0
+    nombre_textes_lus = nombre_textes_retenus = 0
 
     for jo in conteneurs:
         id_jo = jo.get("id")
         if not id_jo:
             continue
-
         date_publication = date_jo(jo)
         titre_jo = jo.get("titre") or "Journal officiel"
-
-        textes = []
-        deja_vus = set()
-        page = 1
-
+        textes, deja_vus, page = [], set(), 1
         while True:
             sommaire = appel_legifrance(
-                session,
-                jeton,
-                "/consult/jorfCont",
+                session, jeton, "/consult/jorfCont",
                 {
                     "highlightActivated": False,
                     "id": id_jo,
@@ -203,16 +176,10 @@ def collecter_legifrance():
                     "pageSize": TAILLE_PAGE_JO,
                 },
             )
-
             textes_page = lister_textes_sommaire(sommaire)
-            nouveaux = [
-                (identifiant, titre_texte)
-                for identifiant, titre_texte in textes_page
-                if identifiant not in deja_vus
-            ]
+            nouveaux = [(i, t) for i, t in textes_page if i not in deja_vus]
             textes.extend(nouveaux)
-            deja_vus.update(identifiant for identifiant, _ in nouveaux)
-
+            deja_vus.update(i for i, _ in nouveaux)
             total = sommaire.get("totalNbResult")
             if not nouveaux or len(textes_page) < TAILLE_PAGE_JO:
                 break
@@ -221,36 +188,23 @@ def collecter_legifrance():
             page += 1
 
         print(f"{titre_jo} ({date_publication}) : {len(textes)} texte(s) repéré(s).")
-
         for id_texte, titre in textes:
             nombre_textes_lus += 1
-            contenu = appel_legifrance(
-                session,
-                jeton,
-                "/consult/jorf",
-                {"textCid": id_texte},
-            )
+            contenu = appel_legifrance(session, jeton, "/consult/jorf", {"textCid": id_texte})
             texte_complet = extraire_champs_texte(contenu)
-
             if contient_un_mot_cle(titre + " " + texte_complet):
-                extrait = texte_complet[:1800] if texte_complet else titre
-                publications.append(
-                    {
-                        "title": titre,
-                        "summary": extrait,
-                        "date": date_publication,
-                        "link": "https://www.legifrance.gouv.fr/jorf/id/" + id_texte,
-                        "source": "Journal officiel - Légifrance",
-                    }
-                )
+                publications.append({
+                    "title": titre,
+                    "summary": texte_complet[:1800] if texte_complet else titre,
+                    "date": date_publication,
+                    "link": "https://www.legifrance.gouv.fr/jorf/id/" + id_texte,
+                    "source": "Journal officiel - Légifrance",
+                })
                 nombre_textes_retenus += 1
-
-            # Petite pause pour éviter d'enchaîner trop rapidement les appels.
             time.sleep(0.15)
 
     print(
-        "Légifrance : "
-        f"{nombre_textes_lus} texte(s) consulté(s), "
+        f"Légifrance : {nombre_textes_lus} texte(s) consulté(s), "
         f"{nombre_textes_retenus} publication(s) correspondant aux mots-clés."
     )
     return publications
@@ -258,35 +212,38 @@ def collecter_legifrance():
 
 def collecter_rss():
     publications = []
-
+    session = requests.Session()
+    session.headers.update({
+        "User-Agent": "Mozilla/5.0 (compatible; VeilleOfficine/1.1)",
+        "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*",
+    })
     for nom_source, adresse in SOURCES.items():
         print(f"Lecture de la source : {nom_source}")
         try:
-            flux = feedparser.parse(adresse)
+            reponse = session.get(adresse, timeout=30)
+            reponse.raise_for_status()
+            flux = feedparser.parse(reponse.content)
             if getattr(flux, "bozo", False):
                 print(f"Attention : le flux {nom_source} a signalé un problème de lecture.")
-
+            compte = 0
             for article in flux.entries:
                 titre = article.get("title", "Sans titre")
                 resume = nettoyer_texte(article.get("summary", ""))
                 lien = article.get("link", "")
                 date = article.get("published", article.get("updated", ""))
-
                 if contient_un_mot_cle(titre + " " + resume):
-                    publications.append(
-                        {
-                            "title": titre,
-                            "summary": resume,
-                            "date": date,
-                            "link": lien,
-                            "source": nom_source,
-                        }
-                    )
+                    publications.append({
+                        "title": titre,
+                        "summary": resume,
+                        "date": date,
+                        "link": lien,
+                        "source": nom_source,
+                    })
+                    compte += 1
+            print(f"{nom_source} : {compte} publication(s) retenue(s).")
         except Exception as erreur:
-            print(f"Erreur sur la source {nom_source} : {erreur}")
-
+            print(f"Erreur sur le flux {nom_source} : {erreur}")
     return publications
-
 
 
 def extraire_date_texte(texte):
@@ -302,9 +259,16 @@ def extraire_date_texte(texte):
 def collecter_pages_officielles():
     publications = []
     session = requests.Session()
-    session.headers.update({"User-Agent": "Mozilla/5.0 (compatible; VeilleOfficine/1.0)"})
+    session.headers.update({
+        "User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.8",
+        "Referer": "https://www.google.com/",
+    })
     domaines = ("https://ansm.sante.fr/", "https://www.ameli.fr/", "https://www.fspf.fr/")
-
     for nom_source, adresse in PAGES_OFFICIELLES.items():
         print(f"Lecture de la page officielle : {nom_source}")
         try:
@@ -312,7 +276,6 @@ def collecter_pages_officielles():
             reponse.raise_for_status()
             soup = BeautifulSoup(reponse.text, "html.parser")
             liens_vus = set()
-
             for lien in soup.find_all("a", href=True):
                 titre = nettoyer_texte(lien.get_text(" ", strip=True))
                 url = urljoin(adresse, lien["href"]).split("#")[0].rstrip("/")
@@ -325,7 +288,6 @@ def collecter_pages_officielles():
                     "/politique-de-confidentialite", "/category/"
                 )):
                     continue
-
                 parent = lien.parent
                 contexte = nettoyer_texte(parent.get_text(" ", strip=True)) if parent else ""
                 resume = contexte if len(contexte) > len(titre) + 25 else titre
@@ -338,19 +300,25 @@ def collecter_pages_officielles():
                         "source": nom_source,
                     })
                     liens_vus.add(url)
-
             total = sum(1 for p in publications if p["source"] == nom_source)
             print(f"{nom_source} : {total} publication(s) retenue(s).")
+        except requests.HTTPError as erreur:
+            code = erreur.response.status_code if erreur.response is not None else "inconnu"
+            if nom_source.startswith("Assurance Maladie") and code == 403:
+                print(
+                    "Accès refusé par le site Ameli (HTTP 403). "
+                    "La source est ignorée pour cette collecte ; les autres sources continuent."
+                )
+            else:
+                print(f"Erreur HTTP sur la page {nom_source} : {erreur}")
         except Exception as erreur:
-            print(f"Erreur sur la page {nom_source} :", erreur)
-
+            print(f"Erreur sur la page {nom_source} : {erreur}")
     return publications
 
 
 def sauvegarder(publications_nouvelles):
     os.makedirs("archives", exist_ok=True)
     chemin = "archives/publications.json"
-
     anciennes = []
     if os.path.exists(chemin):
         try:
@@ -360,20 +328,15 @@ def sauvegarder(publications_nouvelles):
                     anciennes = donnees
         except (json.JSONDecodeError, OSError):
             print("Attention : anciennes archives illisibles ; création d'une nouvelle liste.")
-
-    # Conserve l'historique et évite les doublons.
     uniques = {}
     for publication in anciennes + publications_nouvelles:
         cle = publication.get("link") or publication.get("title")
         if cle:
             uniques[cle] = publication
-
     resultat = list(uniques.values())
     resultat.sort(key=lambda article: str(article.get("date", "")), reverse=True)
-
     with open(chemin, "w", encoding="utf-8") as fichier:
         json.dump(resultat, fichier, ensure_ascii=False, indent=2)
-
     print(
         f"Archives enregistrées : {len(publications_nouvelles)} nouvelle(s) publication(s), "
         f"{len(resultat)} au total."
@@ -382,18 +345,14 @@ def sauvegarder(publications_nouvelles):
 
 def collecter():
     publications = []
-
-    # Les flux RSS restent indépendants de Légifrance.
     publications.extend(collecter_rss())
     publications.extend(collecter_pages_officielles())
-
     try:
         publications.extend(collecter_legifrance())
         print("Collecte du Journal officiel terminée.")
     except Exception as erreur:
         print("ERREUR pendant la collecte Légifrance :", erreur)
-        print("Les publications RSS seront tout de même sauvegardées.")
-
+        print("Les publications des autres sources seront tout de même sauvegardées.")
     sauvegarder(publications)
 
 
