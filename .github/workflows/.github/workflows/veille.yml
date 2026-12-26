@@ -1,27 +1,30 @@
-name: Veille officine
+name: Veille Officine quotidienne
 
 on:
   schedule:
-    - cron: "0 6 * * *"   # 6h UTC = 7h en hiver, 8h en été (heure de Paris)
-  workflow_dispatch:       # lancement manuel possible
+    - cron: '0 7 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  veille:
+  collecte:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Recuperer le projet
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Installer Python
+        uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-          cache: pip
+          python-version: '3.12'
 
-      - run: pip install -r requirements.txt
+      - name: Installer les dependances
+        run: pip install -r requirements.txt
 
-      - name: Collecte, résumé et envoi du mail
+      - name: Lancer la veille
         env:
           PISTE_CLIENT_ID: ${{ secrets.PISTE_CLIENT_ID }}
           PISTE_CLIENT_SECRET: ${{ secrets.PISTE_CLIENT_SECRET }}
@@ -30,10 +33,13 @@ jobs:
           MAIL_TO: ${{ secrets.MAIL_TO }}
         run: python veille.py
 
-      - name: Enregistrer les archives
+      - name: Sauvegarder les archives
+        if: always()
         run: |
-          git config user.name "veille-bot"
-          git config user.email "veille-bot@users.noreply.github.com"
-          git add archives
-          git diff --staged --quiet || git commit -m "Archives de veille $(date -u +%F)"
-          git push
+          git config user.name "Veille Officine Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add archives/
+          if ! git diff --cached --quiet; then
+            git commit -m "Mise a jour de la veille quotidienne"
+            git push
+          fi
