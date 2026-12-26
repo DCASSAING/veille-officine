@@ -228,8 +228,12 @@ def collecter_rss():
     publications = []
     session = requests.Session()
     session.headers.update({
-        "User-Agent": "Mozilla/5.0 (compatible; VeilleOfficine/1.1)",
-        "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*",
+        "User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*;q=0.8",
+        "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.8",
     })
     for nom_source, adresse in SOURCES.items():
         print(f"Lecture de la source : {nom_source}")
@@ -237,6 +241,14 @@ def collecter_rss():
             reponse = session.get(adresse, timeout=30)
             reponse.raise_for_status()
             flux = feedparser.parse(reponse.content)
+            if not flux.entries:
+                # Diagnostic : permet de voir si le site renvoie autre chose qu'un flux (blocage, page HTML...).
+                debut = " ".join(reponse.text[:200].split())
+                print(
+                    f"DIAGNOSTIC {nom_source} : HTTP {reponse.status_code}, "
+                    f"type {reponse.headers.get('Content-Type')}, {len(reponse.content)} octets, "
+                    f"début : {debut!r}"
+                )
             if getattr(flux, "bozo", False):
                 print(f"Attention : le flux {nom_source} a signalé un problème de lecture.")
             compte = 0
