@@ -3,6 +3,7 @@ name: Veille Officine quotidienne
 on:
   schedule:
     - cron: '0 7 * * *'
+    - cron: '0 14 * * *'   # 2e passage : rattrape les sites injoignables le matin
   workflow_dispatch:
 
 permissions:
