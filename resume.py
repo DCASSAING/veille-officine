@@ -1,5 +1,31 @@
 """Résumé, classement et niveau d'urgence : 100 % local, sans IA payante."""
 import re
+from datetime import datetime
+from email.utils import parsedate_to_datetime
+
+MOIS = {"janvier": 1, "février": 2, "fevrier": 2, "mars": 3, "avril": 4, "mai": 5, "juin": 6,
+        "juillet": 7, "août": 8, "aout": 8, "septembre": 9, "octobre": 10, "novembre": 11,
+        "décembre": 12, "decembre": 12}
+
+
+def normaliser_date(texte):
+    """Renvoie AAAA-MM-JJ à partir des formats rencontrés (RSS, ISO, '5 mars 2026'), sinon ''."""
+    texte = (texte or "").strip()
+    if not texte:
+        return ""
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", texte)
+    if m:
+        return m.group(0)
+    m = re.search(r"\b(\d{1,2})(?:er)?\s+([a-zéûè]+)\s+(20\d{2})\b", texte.lower())
+    if m and m.group(2) in MOIS:
+        try:
+            return datetime(int(m.group(3)), MOIS[m.group(2)], int(m.group(1))).strftime("%Y-%m-%d")
+        except ValueError:
+            pass
+    try:
+        return parsedate_to_datetime(texte).strftime("%Y-%m-%d")
+    except (TypeError, ValueError):
+        return ""
 
 CATEGORIES = [
     ("Ruptures et disponibilité", [
@@ -45,20 +71,31 @@ def classer(titre, texte, source):
     return meilleur
 
 
+CONTEXTE_PHARMA = [
+    "pharmacie", "pharmacien", "officine", "médicament", "medicament", "vaccin",
+    "dispositif médical", "dispositifs médicaux", "lot ", "lots ", "délivrance", "ordonnance",
+]
+
+
 def priorite(titre, texte, source):
     titre_min = titre.lower()
     base = (titre + " " + texte[:600]).lower()
-    if any(mot in titre_min for mot in MOTS_URGENTS):
+    pharma = any(mot in base for mot in CONTEXTE_PHARMA)
+    if any(mot in titre_min for mot in MOTS_URGENTS) and ("ANSM" in source or pharma):
         return "Urgent"
-    if any(mot in base for mot in MOTS_URGENTS) and "ANSM" in source:
-        return "Urgent"
-    if "Journal officiel" in source or any(mot in base for mot in MOTS_IMPORTANTS):
+    if "Journal officiel" in source:
+        return "Important" if pharma else "Information"
+    if any(mot in base for mot in MOTS_IMPORTANTS):
         return "Important"
     return "Information"
 
 
 def resumer(titre, texte, longueur_max=380):
     texte = " ".join((texte or "").split())
+    # Journal officiel : on saute les visas ("Vu ...") pour résumer le dispositif lui-même.
+    morceaux = re.split(r"\b(?:Arrête(?:nt)?|Décrète(?:nt)?|Décide(?:nt)?|Ordonne)\s*:", texte, maxsplit=1)
+    if len(morceaux) == 2 and len(morceaux[1].strip()) > 30:
+        texte = morceaux[1].strip()
     if not texte or texte.lower() == titre.lower():
         return ""
     if len(texte) <= longueur_max:
@@ -93,4 +130,5 @@ def enrichir(publication):
         "resume_court": resumer(titre, texte),
         "categorie": classer(titre, texte, source),
         "priorite": priorite(titre, texte, source),
+        "date_iso": normaliser_date(publication.get("date", "")),
     }

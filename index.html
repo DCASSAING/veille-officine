@@ -5,116 +5,157 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Veille Officine</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f3f6f8;
-      color: #263445;
-      margin: 0;
-      padding: 24px;
+    :root {
+      --vert: #145b50; --vert-clair: #12675b; --fond: #f3f6f8; --texte: #263445; --gris: #687786;
+      --urgent: #b42318; --important: #b54708; --info: #175cd3;
     }
-    header {
-      background: #145b50;
-      color: white;
-      padding: 25px;
-      border-radius: 12px;
-    }
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: var(--fond); color: var(--texte); margin: 0; padding: 24px 16px; }
+    header { background: var(--vert); color: #fff; padding: 25px; border-radius: 12px; max-width: 980px; margin: 0 auto; }
     h1 { margin: 0 0 8px; }
-    main {
-      max-width: 900px;
-      margin: 25px auto;
-    }
-    input, select {
-      padding: 12px;
-      margin: 5px;
-      border: 1px solid #ccc;
-      border-radius: 7px;
-    }
-    article {
-      background: white;
-      padding: 18px;
-      margin: 12px 0;
-      border-radius: 10px;
-      box-shadow: 0 2px 6px #0001;
-    }
-    a { color: #12675b; }
-    .date { color: #687786; font-size: 13px; }
-    .vide { padding: 25px; background: white; border-radius: 10px; }
+    header p { margin: 0; opacity: .9; }
+    main { max-width: 980px; margin: 20px auto; }
+    .stats { display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 16px; }
+    .stat { background: #fff; border-radius: 10px; padding: 12px 18px; box-shadow: 0 2px 6px #0001; min-width: 130px; cursor: pointer; border: 2px solid transparent; }
+    .stat.actif { border-color: var(--vert); }
+    .stat b { display: block; font-size: 24px; }
+    .stat span { color: var(--gris); font-size: 13px; }
+    .filtres { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .filtres input, .filtres select { padding: 11px; border: 1px solid #ccc; border-radius: 7px; font-size: 14px; background: #fff; }
+    .filtres input { flex: 1 1 220px; }
+    .compte { color: var(--gris); font-size: 13px; margin: 8px 2px 4px; }
+    article { background: #fff; padding: 16px 18px; margin: 10px 0; border-radius: 10px; box-shadow: 0 2px 6px #0001; border-left: 5px solid var(--info); }
+    article.Urgent { border-left-color: var(--urgent); }
+    article.Important { border-left-color: var(--important); }
+    article h3 { margin: 6px 0 6px; font-size: 16px; line-height: 1.35; }
+    .meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--gris); }
+    .badge { padding: 2px 8px; border-radius: 99px; font-weight: bold; color: #fff; background: var(--info); }
+    .badge.Urgent { background: var(--urgent); }
+    .badge.Important { background: var(--important); }
+    .cat { background: #e6efed; color: var(--vert); padding: 2px 8px; border-radius: 99px; }
+    article p { margin: 6px 0; line-height: 1.45; font-size: 14px; }
+    a { color: var(--vert-clair); font-weight: bold; font-size: 14px; }
+    .vide { padding: 25px; background: #fff; border-radius: 10px; }
+    button.plus { display: block; margin: 16px auto; padding: 11px 22px; border: 0; border-radius: 8px; background: var(--vert); color: #fff; font-size: 14px; cursor: pointer; }
   </style>
 </head>
 <body>
   <header>
     <h1>Veille Officine</h1>
-    <p>Votre veille réglementaire et sanitaire quotidienne</p>
+    <p id="maj">Votre veille réglementaire et sanitaire quotidienne</p>
   </header>
 
   <main>
-    <h2>Publications récentes</h2>
+    <div class="stats" id="stats"></div>
 
-    <input id="recherche" placeholder="Rechercher un sujet...">
-    <select id="theme">
-      <option value="">Tous les thèmes</option>
-      <option value="vaccin">Vaccination</option>
-      <option value="médicament">Médicaments</option>
-      <option value="santé">Santé publique</option>
-      <option value="réglementation">Réglementation</option>
-    </select>
+    <div class="filtres">
+      <input id="recherche" type="search" placeholder="Rechercher un sujet…">
+      <select id="source"><option value="">Toutes les sources</option></select>
+      <select id="categorie"><option value="">Toutes les catégories</option></select>
+      <select id="periode">
+        <option value="">Toutes les dates</option>
+        <option value="7">7 derniers jours</option>
+        <option value="30">30 derniers jours</option>
+        <option value="90">3 derniers mois</option>
+      </select>
+    </div>
 
-    <section id="publications">
-      <p class="vide">Chargement des publications...</p>
-    </section>
+    <div class="compte" id="compte"></div>
+    <section id="publications"><p class="vide">Chargement des publications…</p></section>
+    <button class="plus" id="plus" hidden>Afficher plus</button>
   </main>
 
   <script>
-    async function charger() {
-      const zone = document.getElementById("publications");
-      try {
-        const reponse = await fetch("archives/publications.json");
-        if (!reponse.ok) throw new Error("Archives indisponibles");
-        const donnees = await reponse.json();
+    const PAR_PAGE = 40;
+    let donnees = [], resultats = [], affiches = 0, priorite = "";
+    const $ = id => document.getElementById(id);
 
-        function afficher() {
-          const recherche = document.getElementById("recherche").value.toLowerCase();
-          const theme = document.getElementById("theme").value;
-          const resultats = donnees.filter(p => {
-            const texte = (p.title || "") + " " + (p.summary || "");
-            return texte.toLowerCase().includes(recherche) &&
-              (!theme || texte.toLowerCase().includes(theme));
-          });
+    const dateTri = p => p.date_tri || p.date_iso || "";
+    const resumeDe = p => p.resume_court || p.summary || "";
 
-          zone.innerHTML = "";
-          if (!resultats.length) {
-            zone.innerHTML = '<p class="vide">Aucune publication trouvée.</p>';
-            return;
-          }
+    function remplir(select, valeurs) {
+      [...new Set(valeurs.filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"))
+        .forEach(v => { const o = document.createElement("option"); o.value = v; o.textContent = v; select.append(o); });
+    }
 
-          resultats.forEach(p => {
-            const article = document.createElement("article");
-            const titre = document.createElement("h3");
-            titre.textContent = p.title || "Publication sans titre";
-            const date = document.createElement("p");
-            date.className = "date";
-            date.textContent = p.date || "";
-            const resume = document.createElement("p");
-            resume.textContent = p.summary || "";
-            article.append(titre, date, resume);
+    function formatDate(iso) {
+      if (!iso) return "date inconnue";
+      const [a, m, j] = iso.split("-");
+      return `${j}/${m}/${a}`;
+    }
 
-            if (p.link) {
-              const lien = document.createElement("a");
-              lien.href = p.link;
-              lien.textContent = "Consulter la publication officielle";
-              lien.target = "_blank";
-              lien.rel = "noopener noreferrer";
-              article.append(lien);
-            }
-            zone.append(article);
-          });
+    function statistiques() {
+      const zone = $("stats"); zone.innerHTML = "";
+      const defs = [["", "Toutes", donnees.length], ["Urgent", "Urgentes", 0], ["Important", "Importantes", 0], ["Information", "Informations", 0]];
+      defs.forEach(([cle, libelle]) => {
+        const n = cle ? donnees.filter(p => p.priorite === cle).length : donnees.length;
+        const d = document.createElement("div");
+        d.className = "stat" + (priorite === cle ? " actif" : "");
+        const b = document.createElement("b"); b.textContent = n;
+        const s = document.createElement("span"); s.textContent = libelle;
+        d.append(b, s);
+        d.onclick = () => { priorite = cle; statistiques(); filtrer(); };
+        zone.append(d);
+      });
+    }
+
+    function filtrer() {
+      const q = $("recherche").value.toLowerCase().trim();
+      const src = $("source").value, cat = $("categorie").value, per = $("periode").value;
+      let limite = "";
+      if (per) { const d = new Date(); d.setDate(d.getDate() - Number(per)); limite = d.toISOString().slice(0, 10); }
+      resultats = donnees.filter(p =>
+        (!priorite || p.priorite === priorite) &&
+        (!src || p.source === src) &&
+        (!cat || p.categorie === cat) &&
+        (!limite || dateTri(p) >= limite) &&
+        (!q || ((p.title || "") + " " + (p.summary || "")).toLowerCase().includes(q)));
+      affiches = 0; $("publications").innerHTML = "";
+      $("compte").textContent = resultats.length + " publication(s)";
+      if (!resultats.length) $("publications").innerHTML = '<p class="vide">Aucune publication trouvée.</p>';
+      plus();
+    }
+
+    function plus() {
+      const zone = $("publications");
+      resultats.slice(affiches, affiches + PAR_PAGE).forEach(p => {
+        const art = document.createElement("article");
+        art.className = p.priorite || "Information";
+        const meta = document.createElement("div"); meta.className = "meta";
+        const badge = document.createElement("span"); badge.className = "badge " + (p.priorite || "Information"); badge.textContent = p.priorite || "Information";
+        meta.append(badge);
+        if (p.categorie) { const c = document.createElement("span"); c.className = "cat"; c.textContent = p.categorie; meta.append(c); }
+        const inf = document.createElement("span"); inf.textContent = (p.source || "") + " · " + formatDate(dateTri(p)); meta.append(inf);
+        const h = document.createElement("h3"); h.textContent = p.title || "Publication sans titre";
+        art.append(meta, h);
+        const r = resumeDe(p);
+        if (r && r !== p.title) { const t = document.createElement("p"); t.textContent = r; art.append(t); }
+        if (p.link) {
+          const l = document.createElement("a"); l.href = p.link; l.target = "_blank"; l.rel = "noopener noreferrer";
+          l.textContent = "Consulter la publication officielle"; art.append(l);
         }
+        zone.append(art);
+      });
+      affiches += PAR_PAGE;
+      $("plus").hidden = affiches >= resultats.length;
+    }
 
-        document.getElementById("recherche").addEventListener("input", afficher);
-        document.getElementById("theme").addEventListener("change", afficher);
-        afficher();
+    async function charger() {
+      try {
+        const rep = await fetch("archives/publications.json", { cache: "no-store" });
+        if (!rep.ok) throw new Error("Archives indisponibles");
+        donnees = await rep.json();
+        const rang = { Urgent: 0, Important: 1, Information: 2 };
+        donnees.sort((a, b) => dateTri(b).localeCompare(dateTri(a)) || (rang[a.priorite] ?? 2) - (rang[b.priorite] ?? 2));
+        remplir($("source"), donnees.map(p => p.source));
+        remplir($("categorie"), donnees.map(p => p.categorie));
+        const derniere = dateTri(donnees[0] || {});
+        if (derniere) $("maj").textContent = "Dernière publication détectée : " + formatDate(derniere);
+        statistiques(); filtrer();
+        ["recherche", "source", "categorie", "periode"].forEach(id => $(id).addEventListener("input", filtrer));
+        $("plus").onclick = plus;
       } catch (e) {
-        zone.innerHTML = '<p class="vide">Les archives ne sont pas encore disponibles. La collecte doit être vérifiée.</p>';
+        $("publications").innerHTML = '<p class="vide">Impossible de charger les publications. Si vous ouvrez le fichier directement depuis votre ordinateur, utilisez l’adresse GitHub Pages.</p>';
       }
     }
     charger();

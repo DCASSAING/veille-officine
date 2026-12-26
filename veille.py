@@ -15,6 +15,11 @@ def main():
     nouvelles, premier_lancement = collecter()
     total = len(nouvelles)
 
+    if not (os.getenv("GMAIL_USER") and os.getenv("GMAIL_APP_PASSWORD")):
+        print(f"{total} nouveauté(s) archivée(s). Envoi du mail désactivé "
+              "(secrets GMAIL_USER / GMAIL_APP_PASSWORD absents) : tableau de bord seul.")
+        return
+
     enrichies = [enrichir(p) for p in nouvelles]
     enrichies.sort(key=lambda p: str(p.get("date", "")), reverse=True)
 

@@ -11,6 +11,8 @@ import feedparser
 import requests
 from bs4 import BeautifulSoup
 
+from resume import enrichir
+
 # API Légifrance - environnement Production
 URL_TOKEN = "https://oauth.piste.gouv.fr/api/oauth/token"
 URL_API = "https://api.piste.gouv.fr/dila/legifrance/lf-engine-app"
@@ -408,8 +410,16 @@ def sauvegarder(publications_collectees):
         cle = publication.get("link") or publication.get("title")
         if cle:
             uniques[cle] = publication
-    resultat = list(uniques.values())
-    resultat.sort(key=lambda article: str(article.get("date", "")), reverse=True)
+    # Ajoute résumé court, catégorie, priorité et date normalisée (utilisés par le tableau de bord).
+    aujourdhui = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    for p in uniques.values():
+        p.setdefault("date_ajout", aujourdhui)  # date de première détection
+    resultat = [enrichir(p) for p in uniques.values()]
+    for p in resultat:
+        # Date d'affichage : date de publication si fiable, sinon date de détection.
+        d = p.get("date_iso") or ""
+        p["date_tri"] = d if d and d <= aujourdhui else p["date_ajout"]
+    resultat.sort(key=lambda a: a["date_tri"], reverse=True)
     with open(chemin, "w", encoding="utf-8") as fichier:
         json.dump(resultat, fichier, ensure_ascii=False, indent=2)
     print(
