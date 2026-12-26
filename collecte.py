@@ -12,6 +12,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from resume import enrichir
+from pertinence import est_pertinent
 
 # API Légifrance - environnement Production
 URL_TOKEN = "https://oauth.piste.gouv.fr/api/oauth/token"
@@ -457,6 +458,13 @@ def sauvegarder(publications_collectees):
                     anciennes = donnees
         except (json.JSONDecodeError, OSError):
             print("Attention : anciennes archives illisibles ; création d'une nouvelle liste.")
+
+    # Ne garder que ce qui concerne la pharmacie d'officine (nouvelles publications ET historique).
+    avant = len(anciennes)
+    publications_collectees = [p for p in publications_collectees if est_pertinent(p)]
+    anciennes = [a for a in anciennes if est_pertinent(a)]
+    if avant != len(anciennes):
+        print(f"Filtre officine : {avant - len(anciennes)} ancienne(s) publication(s) hors sujet retirée(s) des archives.")
 
     cles_anciennes = {cle_de(a) for a in anciennes}
     nouvelles, cles_nouvelles = [], set()
