@@ -25,7 +25,6 @@ SOURCES = {
     "HAS - Actualités": "https://www.has-sante.fr/feed/Rss2.jsp?id=p_3081656",
     "Santé publique France - Actualités": "https://www.santepubliquefrance.fr/rss/news/1008",
     "Santé publique France - Communiqués de presse": "https://www.santepubliquefrance.fr/rss/press-releases",
-    "ANSES": "https://www.anses.fr/fr/flux-actualites.rss",
     "ANSM - Actualités médicaments": "https://ansm.sante.fr/rss/actualites?produitsSante=medicaments",
     "ANSM - Actualités dispositifs médicaux": "https://ansm.sante.fr/rss/actualites?produitsSante=dispositifs_medicaux",
     "ANSM - Sécurité des médicaments": "https://ansm.sante.fr/rss/informations_securite?produitsSante=medicaments",
@@ -42,6 +41,8 @@ PAGES_SURVEILLEES = {
 }
 
 PAGES_OFFICIELLES = {
+    "ANSM - Informations de sécurité": "https://ansm.sante.fr/informations-de-securite/",
+    "ANSM - Actualités": "https://ansm.sante.fr/actualites/a-la-une",
     "Assurance Maladie - Actualités pharmaciens": "https://www.ameli.fr/pharmacien/actualites",
     "FSPF - Actualités": "https://www.fspf.fr/actualites/",
 }
@@ -172,6 +173,7 @@ def collecter_legifrance():
     conteneurs = resultat.get("containers", [])
     print(f"Légifrance : {len(conteneurs)} Journal(aux) officiel(s) reçu(s).")
     nombre_textes_lus = nombre_textes_retenus = 0
+    echecs = echecs_de_suite = 0
 
     for jo in conteneurs:
         id_jo = jo.get("id")
@@ -204,7 +206,19 @@ def collecter_legifrance():
         print(f"{titre_jo} ({date_publication}) : {len(textes)} texte(s) repéré(s).")
         for id_texte, titre in textes:
             nombre_textes_lus += 1
-            contenu = appel_legifrance(session, jeton, "/consult/jorf", {"textCid": id_texte})
+            try:
+                contenu = appel_legifrance(session, jeton, "/consult/jorf", {"textCid": id_texte})
+                echecs_de_suite = 0
+            except requests.HTTPError as erreur:
+                code = erreur.response.status_code if erreur.response is not None else "?"
+                echecs += 1
+                echecs_de_suite += 1
+                print(f"Légifrance : texte {id_texte} ignoré (HTTP {code}).")
+                if code == 401:  # jeton expiré : on en demande un nouveau
+                    jeton = obtenir_jeton(session)
+                if echecs_de_suite >= 15:
+                    raise RuntimeError("Légifrance : 15 erreurs consécutives, collecte interrompue.")
+                continue
             texte_complet = extraire_champs_texte(contenu)
             if contient_un_mot_cle(titre + " " + texte_complet):
                 publications.append({
@@ -219,7 +233,8 @@ def collecter_legifrance():
 
     print(
         f"Légifrance : {nombre_textes_lus} texte(s) consulté(s), "
-        f"{nombre_textes_retenus} publication(s) correspondant aux mots-clés."
+        f"{nombre_textes_retenus} publication(s) correspondant aux mots-clés"
+        + (f", {echecs} texte(s) ignoré(s) sur erreur." if echecs else ".")
     )
     return publications
 
@@ -394,6 +409,10 @@ def collecter_pages_surveillees():
     return publications
 
 
+def cle_de(publication):
+    return (publication.get("link") or publication.get("title") or "").rstrip("/")
+
+
 def sauvegarder(publications_collectees):
     """Fusionne avec l'historique ; renvoie (nouvelles publications, premier lancement)."""
     os.makedirs("archives", exist_ok=True)
@@ -409,19 +428,19 @@ def sauvegarder(publications_collectees):
         except (json.JSONDecodeError, OSError):
             print("Attention : anciennes archives illisibles ; création d'une nouvelle liste.")
 
-    cles_anciennes = {a.get("link") or a.get("title") for a in anciennes}
+    cles_anciennes = {cle_de(a) for a in anciennes}
     nouvelles, cles_nouvelles = [], set()
     for publication in publications_collectees:
-        cle = publication.get("link") or publication.get("title")
+        cle = cle_de(publication)
         if cle and cle not in cles_anciennes and cle not in cles_nouvelles:
             cles_nouvelles.add(cle)
             nouvelles.append(publication)
 
     uniques = {}
     for publication in anciennes + publications_collectees:
-        cle = publication.get("link") or publication.get("title")
+        cle = cle_de(publication)
         if cle:
-            uniques[cle] = publication
+            uniques.setdefault(cle, publication)
     # Ajoute résumé court, catégorie, priorité et date normalisée (utilisés par le tableau de bord).
     aujourdhui = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     for p in uniques.values():
