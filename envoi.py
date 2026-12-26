@@ -17,7 +17,8 @@ def construire_html(publications, premier_lancement=False, total=None):
         "<html><body style=\"font-family:Arial,sans-serif;max-width:720px;margin:auto;color:#222\">",
         f"<h2>Veille officine – {date}</h2>",
         f"<p>{len(publications)} nouveauté(s) détectée(s)"
-        + (f" sur {total} publication(s) retenues." if total and premier_lancement else ".")
+        + (f", les {len(publications)} plus importantes sont listées ci-dessous (total : {total})."
+           if total and total > len(publications) else ".")
         + "</p>",
     ]
     if premier_lancement:
