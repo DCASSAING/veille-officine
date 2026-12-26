@@ -4,7 +4,7 @@ import hashlib
 import html
 import time
 import re
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 from datetime import datetime, timezone
 
 import feedparser
@@ -239,6 +239,36 @@ def collecter_legifrance():
     return publications
 
 
+HOTES_INJOIGNABLES = set()
+
+
+def telecharger(session, adresse, tentatives=3):
+    """GET avec nouvelles tentatives en cas de coupure réseau.
+
+    Si un site ne répond pas du tout (connexion qui expire), les adresses suivantes du même site
+    sont sautées pour cette collecte, afin de ne pas perdre plusieurs minutes. Un refus (403, 404...)
+    n'est pas réessayé.
+    """
+    hote = urlparse(adresse).netloc
+    if hote in HOTES_INJOIGNABLES:
+        raise RuntimeError(f"{hote} injoignable depuis le début de cette collecte : adresse ignorée.")
+    derniere = None
+    for essai in range(1, tentatives + 1):
+        try:
+            reponse = session.get(adresse, timeout=(10, 30))
+            if reponse.status_code in (429, 502, 503, 504) and essai < tentatives:
+                time.sleep(5 * essai)
+                continue
+            return reponse
+        except (requests.ConnectTimeout, requests.ConnectionError, requests.ReadTimeout) as erreur:
+            derniere = erreur
+            print(f"  {hote} : tentative {essai}/{tentatives} échouée ({type(erreur).__name__}).")
+            if essai < tentatives:
+                time.sleep(5 * essai)
+    HOTES_INJOIGNABLES.add(hote)
+    raise RuntimeError(f"{hote} injoignable après {tentatives} tentatives : {type(derniere).__name__}")
+
+
 def collecter_rss():
     publications = []
     session = requests.Session()
@@ -253,7 +283,7 @@ def collecter_rss():
     for nom_source, adresse in SOURCES.items():
         print(f"Lecture de la source : {nom_source}")
         try:
-            reponse = session.get(adresse, timeout=30)
+            reponse = telecharger(session, adresse)
             reponse.raise_for_status()
             flux = feedparser.parse(reponse.content)
             if not flux.entries:
@@ -313,7 +343,7 @@ def collecter_pages_officielles():
     for nom_source, adresse in PAGES_OFFICIELLES.items():
         print(f"Lecture de la page officielle : {nom_source}")
         try:
-            reponse = session.get(adresse, timeout=30)
+            reponse = telecharger(session, adresse)
             reponse.raise_for_status()
             soup = BeautifulSoup(reponse.text, "html.parser")
             liens_vus = set()
